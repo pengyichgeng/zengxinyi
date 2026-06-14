@@ -144,12 +144,11 @@
 <style lang="scss" scoped>
 	@keyframes rotateBtn {
 		from {
-			background: #27AE60;
+			background: linear-gradient(135deg, #27AE60, #1E8449);
 			transform: rotate(0deg);
 		}
-
 		to {
-			background: #EBEBEB;
+			background: #E8E8E8;
 			transform: rotate(225deg);
 		}
 	}
@@ -247,10 +246,11 @@
 	}
 
 	.add {
-		width: 100rpx;
-		height: 100rpx;
+		width: 104rpx;
+		height: 104rpx;
 		border-radius: 50%;
-		background: #27AE60;
+		background: linear-gradient(135deg, #27AE60, #1E8449);
+		box-shadow: 0 4rpx 20rpx rgba(39, 174, 96, 0.35);
 	}
 
 	.ynq-tabbar {
@@ -259,6 +259,8 @@
 		bottom: 0;
 		left: 0;
 		background-color: #FFFFFF;
+		border-radius: 32rpx 32rpx 0 0;
+		box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.04);
 
 		.ynq-ios-aq {
 			height: env(safe-area-inset-bottom);
@@ -279,13 +281,14 @@
 				position: absolute;
 				top: 0;
 				left: 50%;
-				border-radius: 100%;
-				width: 140rpx;
-				height: 140rpx;
-				background-color: #27AE60;
-				padding: 20rpx;
+				border-radius: 50%;
+				width: 116rpx;
+				height: 116rpx;
+				background: linear-gradient(135deg, #27AE60, #1E8449);
+				box-shadow: 0 6rpx 24rpx rgba(39, 174, 96, 0.35);
 				z-index: 10;
-				transform: scale(0.65) translate(-78%, -15%);
+				transform: scale(0.72) translate(-72%, -18%);
+				transition: all 0.2s ease;
 
 				image {
 					width: 100%;
@@ -326,7 +329,7 @@
 					}
 
 					.ynq-tabbar-text-select {
-						color: #ffc234;
+						color: #27AE60;
 					}
 				}
 			}

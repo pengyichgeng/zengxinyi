@@ -24,9 +24,9 @@
 							</view>
 							<view class="search_bar flex sb alic">
 								<view class="" @click="navigate('/pages/index/search/index?type=0')"
-									style="width: 74%;background-color: #fff;padding: 10rpx 0;border: 1rpx solid #000000;border-radius: 40rpx;">
-									<view style="display: flex;padding-left: 10rpx;align-items: center;"><u-icon name="search"
-											size="20"></u-icon>
+									style="width: 74%;background-color: #fff;padding: 12rpx 0;border: 1rpx solid #EBECEE;border-radius: 40rpx;box-shadow:0 2rpx 8rpx rgba(0,0,0,0.03);">
+									<view style="display: flex;padding-left: 16rpx;align-items: center;color:#999;font-size:28rpx;"><u-icon name="search"
+											size="20" color="#999"></u-icon>
 										电动车</view>
 								</view>
 								<view class="singin flex jc alic f26" @click="goQd">
@@ -839,7 +839,7 @@
 
 	.search_bar {
 		padding: 0 $p;
-		margin-bottom: 30rpx;
+		margin-bottom: 24rpx;
 
 		::v-deep.u-search {
 			width: 495rpx;
@@ -847,14 +847,21 @@
 		}
 
 		.singin {
-			background: #27AE60;
+			background: linear-gradient(135deg, #27AE60, #1E8449);
 			width: 160rpx;
-			height: 60rpx;
-			border-radius: 30rpx;
+			height: 64rpx;
+			border-radius: 32rpx;
+			box-shadow: 0 4rpx 12rpx rgba(39, 174, 96, 0.25);
+			transition: all 0.2s ease;
 
 			image {
-				width: 70rpx;
-				height: 55rpx;
+				width: 40rpx;
+				height: 40rpx;
+			}
+			
+			text {
+				color: #fff;
+				font-weight: 600;
 			}
 		}
 	}
@@ -883,7 +890,7 @@
 
 	.container_label {
 		width: 20%;
-		margin-bottom: 30rpx;
+		margin-bottom: 24rpx;
 	}
 
 	.container_label:nth-child(5) {
@@ -896,9 +903,10 @@
 
 	.label {
 		color: #333333;
-		font-size: 26rpx;
+		font-size: 24rpx;
 		text-align: center;
-		padding-top: 10rpx;
+		padding-top: 8rpx;
+		font-weight: 500;
 	}
 
 	.back_1 {
@@ -966,8 +974,9 @@
 
 	.shopImage {
 		width: 100%;
-		height: 300rpx;
-		border-radius: 8rpx;
+		height: 320rpx;
+		border-radius: 12rpx;
+		overflow: hidden;
 	}
 
 	.goods_container {
@@ -976,7 +985,7 @@
 		display: flex;
 		justify-content: space-between;
 		flex-wrap: wrap;
-		margin-top: 20rpx;
+		margin-top: 16rpx;
 		/* #ifdef MP-WEIXIN */
 		padding-bottom: 90rpx;
 		/* #endif */
@@ -986,7 +995,9 @@
 		width: calc((100%/2) - 8rpx);
 		border-radius: 16rpx;
 		background: #fff;
-		margin-bottom: 18rpx;
+		margin-bottom: 16rpx;
+		box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+		overflow: hidden;
 
 		&_cover {
 			width: 100%;
@@ -995,18 +1006,20 @@
 		}
 
 		&_description {
-			padding: 20rpx 17rpx;
+			padding: 18rpx 16rpx 20rpx;
 
 			&_title {
-				font-size: 30rpx;
-				margin-bottom: 16rpx;
+				font-size: 28rpx;
+				margin-bottom: 10rpx;
+				color: #1A1A2E;
 
 				.is_free {
-					padding: 4rpx 7rpx;
-					background: #27AE60;
-					font-size: 24rpx;
-					color: #000;
-					margin-right: 13rpx;
+					padding: 2rpx 10rpx;
+					background: linear-gradient(135deg, #27AE60, #1E8449);
+					font-size: 22rpx;
+					color: #fff;
+					margin-right: 10rpx;
+					border-radius: 6rpx;
 				}
 
 				.text {
@@ -1015,7 +1028,7 @@
 			}
 
 			&_tags {
-				margin-bottom: 20rpx;
+				margin-bottom: 12rpx;
 
 				.tag {
 					@include fontStyle;
@@ -1039,13 +1052,12 @@
 			}
 
 			&_price_row {
-				margin-bottom: 23rpx;
+				margin-bottom: 14rpx;
 
 				.price {
-					font-size: 34rpx;
+					font-size: 36rpx;
 					font-weight: 800;
 					color: #F93D3C;
-					margin-bottom: 10rpx
 				}
 
 				.inclination {

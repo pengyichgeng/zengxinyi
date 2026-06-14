@@ -99,7 +99,7 @@
 					<u--input type="text" placeholder="请填写快递单号" border="none" v-model="fhInfo.orderNumber"
 						style="font-size: 28rpx;" fontSize="14"></u--input>
 				</view>
-				<view class="" style="color: #ffc234;text-align: center;padding: 10rpx 18rpx 0 18rpx;font-size: 28rpx;">
+				<view class="" style="color: #27AE60;text-align: center;padding: 10rpx 18rpx 0 18rpx;font-size: 28rpx;">
 					{{tipsText}}
 				</view>
 				<view class="fhBtn">

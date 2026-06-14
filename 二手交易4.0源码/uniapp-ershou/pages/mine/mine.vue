@@ -771,23 +771,17 @@
 			position: fixed;
 			width: 100%;
 			top: 0;
-			height: 600rpx;
-			background: linear-gradient(#2ECC71 85%, transparent 100%);
+			height: 500rpx;
+			background: linear-gradient(to bottom, #27AE60 0%, #A8E6CF 100%);
 		}
 
 		.grid_4_single {
-			// @include grid-layout(4, 130rpx);
 			position: relative;
-			// z-index: 2;
-			padding: 32rpx 0;
-
-			.item {
-				// text {
-				// 	&:first-child {
-				// 		margin-bottom: 11rpx;
-				// 	}
-				// }
-			}
+			padding: 24rpx 0;
+			margin: 0 24rpx;
+			background: #fff;
+			border-radius: 16rpx;
+			box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
 		}
 
 		.grid_4 {
@@ -820,10 +814,12 @@
 		.info {
 			&_title {
 				.tag {
-					border: 2rpx solid #000;
-					padding: 0 10rpx;
+					border: 1rpx solid #ccc;
+					padding: 2rpx 12rpx;
 					border-radius: 10rpx;
 					margin-left: 14rpx;
+					font-size: 22rpx;
+					color: #666;
 				}
 			}
 
@@ -851,13 +847,20 @@
 
 		.signin_btn {
 			width: 160rpx;
-			height: 60rpx;
-			border-radius: 30rpx;
+			height: 64rpx;
+			border-radius: 32rpx;
+			background: linear-gradient(135deg, #27AE60, #1E8449);
+			box-shadow: 0 4rpx 12rpx rgba(39, 174, 96, 0.25);
 
 			image {
-				width: 70rpx;
-				height: 55rpx;
-				margin-right: 10rpx;
+				width: 40rpx;
+				height: 40rpx;
+				margin-right: 8rpx;
+			}
+			
+			text {
+				color: #fff;
+				font-weight: 600;
 			}
 		}
 

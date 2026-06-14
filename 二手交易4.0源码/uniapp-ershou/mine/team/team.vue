@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<view class="content">
 		<view class="view1" style="border-radius: 20upx;margin-bottom: 20upx;">
 			<view style="display: flex;">
@@ -11,16 +11,16 @@
 					<view style="font-size: 28upx;">我的收益</view>
 				</view>
 			</view>
-			<view style="margin: 20rpx 30rpx;font-size: 28rpx;color: #ffc234;" v-if="isopen == '否'">
-				<view style="margin: 20rpx 0rpx;font-size: 28rpx;color:#ffc234;" v-if="yijiyongjin > 0">
+			<view style="margin: 20rpx 30rpx;font-size: 28rpx;color: #27AE60;" v-if="isopen == '否'">
+				<view style="margin: 20rpx 0rpx;font-size: 28rpx;color:#27AE60;" v-if="yijiyongjin > 0">
 					*一级好友下单奖励平台服务费的{{yijiyongjin*100}}%</view>
-				<view style="margin: 20rpx 0rpx;font-size: 28rpx;color:#ffc234;" v-if="erjiyongjin  > 0">
+				<view style="margin: 20rpx 0rpx;font-size: 28rpx;color:#27AE60;" v-if="erjiyongjin  > 0">
 					*二级好友下单奖励平台服务费的{{erjiyongjin*100}}%</view>
 			</view>
-			<view style="margin: 20rpx 30rpx;font-size: 28rpx;color: #ffc234;" v-else>
-				<view style="margin: 20rpx 0rpx;font-size: 28rpx;color:#ffc234;" v-if="firstPrice  > 0">
+			<view style="margin: 20rpx 30rpx;font-size: 28rpx;color: #27AE60;" v-else>
+				<view style="margin: 20rpx 0rpx;font-size: 28rpx;color:#27AE60;" v-if="firstPrice  > 0">
 					*一级好友下单每笔奖励{{firstPrice}}元</view>
-				<view style="margin: 20rpx 0rpx;font-size: 28rpx;color:#ffc234;" v-if="secondPice  > 0">
+				<view style="margin: 20rpx 0rpx;font-size: 28rpx;color:#27AE60;" v-if="secondPice  > 0">
 					*二级好友下单每笔奖励{{secondPice}}元</view>
 			</view>
 			<button class="yaoqing_btn" @click="goYao">邀请好友</button>
