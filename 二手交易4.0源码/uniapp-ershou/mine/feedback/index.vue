@@ -174,7 +174,7 @@
 	}
 
 	.callkef {
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		width: 120rpx;
 		height: 120rpx;
 		border-radius: 50%;
@@ -241,7 +241,7 @@
 
 
 	.feedback-submit {
-		background: #FFE60F;
+		background: #27AE60;
 		color: #ffffff;
 		margin: 20upx;
 		margin-top: 32upx;

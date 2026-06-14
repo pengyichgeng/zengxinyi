@@ -473,7 +473,7 @@
 	}
 
 	.fabBtn {
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		color: #333333;
 		margin: 30rpx auto;
 		padding: 0 30rpx;

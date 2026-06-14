@@ -453,7 +453,7 @@
 
 	.fhBtn_ {
 		width: calc((100% - 30rpx)/2);
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 20rpx 0;
 		border-radius: 20rpx;
 		text-align: center;

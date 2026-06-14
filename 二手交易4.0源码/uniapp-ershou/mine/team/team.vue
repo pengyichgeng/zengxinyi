@@ -292,7 +292,7 @@
 
 			&.current {
 
-				background-color: #FFE60F;
+				background-color: #27AE60;
 				color: #333333;
 
 				&:after {
@@ -316,7 +316,7 @@
 		margin-top: 30upx;
 		height: 85upx;
 		color: #333333;
-		background: #FFE60F;
+		background: #27AE60;
 		margin-left: 32upx;
 		margin-right: 32upx;
 

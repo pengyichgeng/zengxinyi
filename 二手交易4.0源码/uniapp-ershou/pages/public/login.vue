@@ -38,13 +38,13 @@
 			<view class="footer">
 				<u-checkbox-group placement="column" @change="checkboxChange">
 					<u-checkbox shape="circle" :customStyle="{marginBottom: '1px'}" size="13" v-model="checkboxValue1"
-						activeColor="#ffe60f" :name="label">
+						activeColor="#27ae60" :name="label">
 					</u-checkbox>
 				</u-checkbox-group>
 				<text style="margin-left: 10upx;">已阅读并同意</text>
-				<navigator url="/mine/setting/mimi" open-type="navigate"><text style="color: #ffe60f;">《隐私政策》</text>及
+				<navigator url="/mine/setting/mimi" open-type="navigate"><text style="color: #27ae60;">《隐私政策》</text>及
 				</navigator>
-				<navigator url="/mine/setting/xieyi?type=177" open-type="navigate"><text style="color: #ffe60f;">《注册协议》</text>
+				<navigator url="/mine/setting/xieyi?type=177" open-type="navigate"><text style="color: #27ae60;">《注册协议》</text>
 				</navigator>
 			</view>
 		</view>
@@ -61,11 +61,11 @@
 					<text>获得你的公开信息(昵称，头像、地区等)</text>
 				</view>
 
-				<button v-if="weixinPhone" style="background: #ffe60f;color: #333333;" class="bottom" open-type="getPhoneNumber"
+				<button v-if="weixinPhone" style="background: #27ae60;color: #333333;" class="bottom" open-type="getPhoneNumber"
 					@getphonenumber="getPhoneNumber">
 					授权手机号
 				</button>
-				<button v-else style="background: #ffe60f;color: #333333;" class='bottom' bindtap="getUserProfile"
+				<button v-else style="background: #27ae60;color: #333333;" class='bottom' bindtap="getUserProfile"
 					@click="wxGetUserInfo">
 					授权登录
 				</button>
@@ -75,7 +75,7 @@
 			<view class="footer_weixin">
 				<u-checkbox-group placement="column" @change="checkboxChange">
 					<u-checkbox shape="circle" :customStyle="{marginBottom: '1px'}" size="13" v-model="checkboxValue1"
-						activeColor="#ffe60f" :name="label">
+						activeColor="#27ae60" :name="label">
 					</u-checkbox>
 				</u-checkbox-group>
 				<text style="margin-left: 10upx;margin-right: 0;">同意</text>
@@ -653,11 +653,11 @@
 	}
 
 	::v-deep .vercode {
-		color: #ffe60f;
+		color: #27ae60;
 	}
 
 	::v-deep .dlbutton {
-		background: #ffe60f;
+		background: #27ae60;
 		color: #333333 !important;
 	}
 

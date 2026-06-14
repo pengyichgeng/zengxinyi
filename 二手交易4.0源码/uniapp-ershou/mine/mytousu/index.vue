@@ -7,10 +7,10 @@
 			</view>
 		</view> -->
 		<view class="bf">
-			<u-tabs :list="listtab" @click="click" lineColor="#FFE60F" :scrollable="false"></u-tabs>
-			<u-tabs :list="listItem" @click="clickItem" lineColor="#FFE60F" v-if="listtabIndex == 0" :current="listItemIndex"
+			<u-tabs :list="listtab" @click="click" lineColor="#27AE60" :scrollable="false"></u-tabs>
+			<u-tabs :list="listItem" @click="clickItem" lineColor="#27AE60" v-if="listtabIndex == 0" :current="listItemIndex"
 				:scrollable="false"></u-tabs>
-			<u-tabs :list="tabList" @click="onclickItem" lineColor="#FFE60F" v-if="listtabIndex == 1" :current="tabIndex"
+			<u-tabs :list="tabList" @click="onclickItem" lineColor="#27AE60" v-if="listtabIndex == 1" :current="tabIndex"
 				:scrollable="false"></u-tabs>
 		</view>
 
@@ -319,7 +319,7 @@
 	.fhBtn {
 		width: calc(100% - 120rpx);
 		margin: 30rpx auto;
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 30rpx 0;
 		border-radius: 20rpx;
 		text-align: center;

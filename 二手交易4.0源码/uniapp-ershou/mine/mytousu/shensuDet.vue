@@ -24,7 +24,7 @@
 		</view>
 		<view class="contact">
 			<view class=" f28 c333 " @click="navigate('/mine/mytousu/complain?complaintId='+complaintId)"
-				style="text-align: center;line-height: 70rpx;background-color:#FFE60F;width: calc(100% - 120rpx);margin: auto;border-radius: 40rpx;margin-top: 25rpx;">
+				style="text-align: center;line-height: 70rpx;background-color:#27AE60;width: calc(100% - 120rpx);margin: auto;border-radius: 40rpx;margin-top: 25rpx;">
 				立即申诉</view>
 		</view>
 	</view>
@@ -122,7 +122,7 @@
 	.fhBtn {
 		width: calc(100% - 120rpx);
 		margin: 30rpx auto;
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 30rpx 0;
 		border-radius: 20rpx;
 		text-align: center;
@@ -140,7 +140,7 @@
 			// left: 0;
 			width: 100%;
 			height: 321rpx;
-			// background:  #FFE60F;
+			// background:  #27AE60;
 			// z-index: 0;
 		}
 

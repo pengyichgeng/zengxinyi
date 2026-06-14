@@ -589,8 +589,8 @@
 	/* #endif */
 	/* #ifdef MP-WEIXIN */
 	::v-deep .da-dropdown-footer--confirm {
-		background-color: #FFE60F !important;
-		border-color: #FFE60F !important;
+		background-color: #27AE60 !important;
+		border-color: #27AE60 !important;
 		color: #000;
 	}
 
@@ -634,8 +634,8 @@
 	}
 
 	::v-deep .da-dropdown-footer--confirm {
-		background-color: #FFE60F;
-		border-color: #FFE60F;
+		background-color: #27AE60;
+		border-color: #27AE60;
 		color: #000;
 	}
 
@@ -680,7 +680,7 @@
 
 				.is_free {
 					padding: 4rpx 7rpx;
-					background: #FFE60F;
+					background: #27AE60;
 					font-size: 24rpx;
 					color: #000;
 					margin-right: 13rpx;

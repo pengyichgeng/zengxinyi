@@ -149,7 +149,7 @@
 				<view style="width: 20%;display: flex;justify-content: flex-end;">
 					<radio-group name="payWay" style="margin-left: 20upx;" @tap='selectWay(item.id)'>
 						<label class="tui-radio">
-							<radio color="#FFE60F" :checked="payWay === item.id ? true : false" />
+							<radio color="#27AE60" :checked="payWay === item.id ? true : false" />
 						</label>
 					</radio-group>
 				</view>
@@ -163,13 +163,13 @@
 				<view style="width: 20%;display: flex;justify-content: flex-end;">
 					<radio-group name="payWay" style="margin-left: 20upx;" @tap='selectWay(1)'>
 						<label class="tui-radio">
-							<radio color="#FFE60F" :checked="payWay === 1 ? true : false" />
+							<radio color="#27AE60" :checked="payWay === 1 ? true : false" />
 						</label>
 					</radio-group>
 				</view>
 			</view>
 			<view
-				style="width: 690rpx;height: 80rpx;background:#FFE60F;color:#FFFFFF;text-align: center;line-height: 80rpx;border-radius: 50rpx;margin: 30rpx;"
+				style="width: 690rpx;height: 80rpx;background:#27AE60;color:#FFFFFF;text-align: center;line-height: 80rpx;border-radius: 50rpx;margin: 30rpx;"
 				@tap="addOrder()">确认支付</view>
 		</u-popup>
 		<u-popup :show="showPopup" mode="bottom" @close="close">
@@ -767,7 +767,7 @@
 			// left: 0;
 			width: 100%;
 			height: 321rpx;
-			background: #FFE60F;
+			background: #27AE60;
 			// z-index: 0;
 		}
 

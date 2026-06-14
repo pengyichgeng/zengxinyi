@@ -412,7 +412,7 @@
 
 	.footer-btn .usermain-btn {
 		color: #FFFFFF;
-		background: #FFE60F;
+		background: #27AE60;
 		text-align: center;
 		width: 450rpx;
 		height: 80rpx;

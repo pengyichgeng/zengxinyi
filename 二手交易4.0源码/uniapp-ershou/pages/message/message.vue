@@ -85,7 +85,7 @@
 									style="padding-top:20rpx;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;width: 350rpx;">
 									淘口令#快来捡漏【{{goodsInfo.goodTitle}}】</view>
 								<view @click="checkBtn"
-									style="background-color:#FFE60F;text-align: center;width: 100%;margin: auto;border-radius: 40rpx;padding: 15rpx 0;margin-top: 25rpx;">
+									style="background-color:#27AE60;text-align: center;width: 100%;margin: auto;border-radius: 40rpx;padding: 15rpx 0;margin-top: 25rpx;">
 									立即查看</view>
 							</view>
 							<image src="/static/images/guanbi.png" mode="" @click="close"
@@ -456,7 +456,7 @@
 		// top: 0;
 		// z-index: 9;
 		padding: 0rpx 2rpx;
-		background: #f9ae3d;
+		background: #1ABC9C;
 		border-radius: 50rpx;
 		width: 50rpx;
 		height: 30rpx;

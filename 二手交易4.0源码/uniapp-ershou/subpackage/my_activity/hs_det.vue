@@ -124,7 +124,7 @@
 				取消订单</view>
 			<view class=" f28 c333 " @click="takeWl()" v-if="orderInfo.deliveryStatus == 2&&orderInfo.trackingNumber"
 				:class="orderInfo.deliveryStatus == 2&&orderInfo.trackingNumber?'qxddBtn_':'qxddBtn'"
-				style="text-align: center;line-height: 70rpx;border-radius: 40rpx;margin-top: 25rpx;height: 70rpx;background-color: #FFE60F;">
+				style="text-align: center;line-height: 70rpx;border-radius: 40rpx;margin-top: 25rpx;height: 70rpx;background-color: #27AE60;">
 				查看物流</view>
 		</view>
 		<!-- 修改地址/时间弹框 -->
@@ -791,7 +791,7 @@
 	.fhBtn {
 		width: calc(100% - 120rpx);
 		margin: 30rpx auto;
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 30rpx 0;
 		border-radius: 20rpx;
 		text-align: center;
@@ -809,7 +809,7 @@
 			// left: 0;
 			width: 100%;
 			height: 321rpx;
-			background: #FFE60F;
+			background: #27AE60;
 			// z-index: 0;
 		}
 

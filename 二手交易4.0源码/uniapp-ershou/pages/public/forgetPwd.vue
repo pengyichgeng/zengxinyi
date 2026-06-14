@@ -235,7 +235,7 @@
 	}
 
 	::v-deep.vercode {
-		color: #FFE60F;
+		color: #27AE60;
 	}
 
 	.bulebg {
@@ -295,7 +295,7 @@
 		line-height: 88upx;
 		border-radius: 60upx;
 		margin-top: 160upx;
-		background: #FFE60F;
+		background: #27AE60;
 		color: #fff;
 		font-size: 32upx;
 		color: #333333 !important;

@@ -5,27 +5,20 @@
 		<view class="content_top ">
 			<!-- #ifdef MP-WEIXIN -->
 			<view class="back" style="padding-top: 12%;position: fixed; z-index: 9;" ref="bgView"
-				:style="{'background-color':`rgba(255, 243, 191,${opacity})`,'height':backHeight +'px'}">
+				:style="{'background-color':`rgba(168, 230, 207,${opacity})`,'height':backHeight +'px'}">
 			<!-- #endif -->
 				<!-- #ifdef APP -->
 				<view class="back" style="padding-top: 11%;position: fixed; z-index: 9;" ref="bgView"
-					:style="{'background-color':`rgba(255, 243, 191,${opacity})`,'height':backHeight - 10 +'px'}">
+					:style="{'background-color':`rgba(168, 230, 207,${opacity})`,'height':backHeight - 10 +'px'}">
 				<!-- #endif -->
 					<!-- #ifdef H5 -->
 					<view class="back" style="position: fixed; z-index: 1;"
-						:style="{'background-color':`rgba(255, 243, 191,${opacity})`,'height':'185rpx'}">
+						:style="{'background-color':`rgba(168, 230, 207,${opacity})`,'height':'185rpx'}">
 					<!-- #endif -->
 						<view class="">
 							<view class="" style="padding-left: 40rpx;">
 								<view class="" style="display: flex;">
 									<view class="" @click="tabsChange(0)" :class="current_top == 0?'inactiveStyle':'activeStyle'">推荐
-									</view>
-									<view class="" v-if="city&&cityShow == '是'" @click="tabsChange(1)"
-										:class="current_top == 1?'inactiveStyle':'activeStyle'"
-										style="margin-left: 80rpx;display: flex;align-items: baseline;">{{city}}
-										<image src="/static/images/qiehuanchengshi.png" mode=""
-											style="width: 20rpx;height: 20rpx;margin-left: 10rpx;"
-											@click="navigate('/pages/index/citys/citys')"></image>
 									</view>
 								</view>
 							</view>
@@ -148,7 +141,7 @@
 											style="padding-top:20rpx;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;width: 350rpx;">
 											淘口令#快来捡漏【{{goodsInfo.goodTitle}}】</view>
 										<view @click="checkBtn()"
-											style="background-color:#FFE60F;text-align: center;width: 100%;margin: auto;border-radius: 40rpx;padding: 15rpx 0;margin-top: 25rpx;">
+											style="background-color:#27AE60;text-align: center;width: 100%;margin: auto;border-radius: 40rpx;padding: 15rpx 0;margin-top: 25rpx;">
 											立即查看</view>
 									</view>
 									<image src="/static/images/guanbi.png" mode="" @click="close"
@@ -222,8 +215,7 @@
 				goodsInfo: {},
 				goodsIdData: {},
 				backHeight: '',
-				AllchatCount: 0,
-				cityShow: '否'
+				AllchatCount: 0
 			}
 		},
 		components: {
@@ -254,13 +246,6 @@
 				that.$queue.setData('invitationCode', scene.split(',')[0]);
 			}
 			// #endif
-			this.$Request.getT('/app/common/type/819').then(res => { //是否展示顶部城市
-				if (res.code == 0) {
-					if (res.data && res.data.value) {
-						this.cityShow = res.data.value
-					}
-				}
-			})
 			this.$Request.getT('/app/common/type/289').then(res => { //推广文案
 				if (res.code == 0) {
 					if (res.data && res.data.value) {
@@ -302,7 +287,7 @@
 				}
 			});
 			// #ifndef APP
-			this.getShowLocation()
+			// this.getShowLocation()
 			// #endif
 		},
 		onPageScroll(e) {
@@ -412,26 +397,6 @@
 					}
 					// #endif
 				}
-			},
-			getShowLocation() {
-				let that = this;
-				console.log('11111')
-				uni.getLocation({
-					// type: 'gcj02', //wgs84  gcj02
-					type: 'wgs84', //wgs84  gcj02
-					success: function(res) {
-						console.log(res, '99999999')
-						that.lat = res.latitude
-						that.lng = res.longitude
-						that.selectCity(res.longitude, res.latitude);
-					},
-					fail: function(ret) {
-						console.log('获取地址失败', ret)
-					},
-					complete: function(ree) {
-						console.log('获取地址失败==', ree)
-					}
-				})
 			},
 			// 跳转轮播图
 			goBanner(item) {
@@ -816,33 +781,6 @@
 				console.log(val, "ssssssssss")
 				console.log(index, "indexindex")
 			},
-			// 获取城市
-			selectCity(lng, lat) {
-				let data = {
-					// lat: '34.22259',
-					// lng: '108.94878'
-					lat: lat,
-					lng: lng
-				}
-				this.$Request.getT('/app/Login/selectCity', data).then(res => {
-					if (res.code == 0) {
-						if (res.data.city) {
-							// this.cityName = res.data.city
-							this.city = res.data.city
-							this.district = res.data.district
-							this.province = res.data.province
-							uni.setStorageSync('city', res.data.city)
-							console.log(res.data.city, "res.data.city")
-						}
-					} else {
-						uni.showToast({
-							title: res.msg,
-							icon: 'none'
-						})
-					}
-				})
-			}
-		},
 		onPullDownRefresh() {
 			this.page = 1
 			this.getGoodsListById()
@@ -908,7 +846,7 @@
 		}
 
 		.singin {
-			background: #FFE60F;
+			background: #27AE60;
 			width: 160rpx;
 			height: 60rpx;
 			border-radius: 30rpx;
@@ -930,8 +868,8 @@
 		top: 0;
 		width: 100%;
 		height: 220rpx;
-		background: linear-gradient(to bottom, #FFF3BF 50%, rgba(255, 243, 191, 0) 100%);
-		// background-color: #FFF3BF;
+		background: linear-gradient(to bottom, #A8E6CF 50%, rgba(168, 230, 207, 0) 100%);
+		// background-color: #A8E6CF;
 		z-index: -1;
 	}
 
@@ -1064,7 +1002,7 @@
 
 				.is_free {
 					padding: 4rpx 7rpx;
-					background: #FFE60F;
+					background: #27AE60;
 					font-size: 24rpx;
 					color: #000;
 					margin-right: 13rpx;

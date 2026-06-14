@@ -56,7 +56,7 @@ export default {
 }
 
 .active {
-  background:  #FFE60F;
+  background:  #27AE60;
   color: #000;
 }
 

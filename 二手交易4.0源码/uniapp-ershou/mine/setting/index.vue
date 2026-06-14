@@ -3,7 +3,7 @@
 		<!-- #ifdef APP-PLUS -->
 		<view class="flex  padding-tb">
 			<view class="flex-sub text-df" style="line-height: 50upx;">个性化推荐</view>
-			<u-switch v-model="checkedgx" @change="changegx" activeColor="#FFE60F"></u-switch>
+			<u-switch v-model="checkedgx" @change="changegx" activeColor="#27AE60"></u-switch>
 		</view>
 		<!-- #endif -->
 		<view class="flex  padding-tb" @click="goNav('/mine/setting/fuwu')">

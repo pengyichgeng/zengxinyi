@@ -323,7 +323,7 @@
 				}, {
 					text: '回复',
 					style: {
-						backgroundColor: '#f9ae3d'
+						backgroundColor: '#1ABC9C'
 					}
 				}],
 				options: [{
@@ -1409,7 +1409,7 @@
 
 	.confirmBtn {
 		width: calc(100% - 160rpx);
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 20rpx 0;
 		text-align: center;
 		border-radius: 20rpx;
@@ -1451,7 +1451,7 @@
 	}
 
 	.fabBtn {
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		color: #333333;
 		margin: 30rpx auto;
 		padding: 0 30rpx;

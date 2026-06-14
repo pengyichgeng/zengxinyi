@@ -11,7 +11,7 @@
 						<image :src="item" style="width: 100%;height: 100%;border-radius: 12rpx;"></image>
 						<view style="z-index: 9;position: absolute;top: -15rpx;right: -15rpx;" @click="removeImg(0,index)"
 							mode="aspectFill">
-							<u-icon name="close-circle-fill" color="#FFE60F" size="50rpx"></u-icon>
+							<u-icon name="close-circle-fill" color="#27AE60" size="50rpx"></u-icon>
 						</view>
 					</view>
 					<view class="flex" style="width: 190rpx;margin-right: 15rpx;position: relative;"
@@ -19,7 +19,7 @@
 						<video v-if="videoList.length > 0" id="myVideo" :src="item" controls
 							style="width:180rpx;height: 210rpx;border-radius: 12rpx;margin-bottom: 10rpx;"></video>
 						<view style="z-index: 9;position: absolute;top: -15rpx;right: -15rpx;" @click="removeImg(1,index)">
-							<u-icon name="close-circle-fill" color="#FFE60F" size="50rpx"></u-icon>
+							<u-icon name="close-circle-fill" color="#27AE60" size="50rpx"></u-icon>
 						</view>
 					</view>
 					<view class="upload_style flex-c alic jc" @click="chooseVideoImage"
@@ -35,7 +35,7 @@
 						<video v-if="videoList.length > 0" id="myVideo" :src="item" controls
 							style="width:180rpx;height: 210rpx;border-radius: 12rpx;margin-bottom: 10rpx;"></video>
 						<view style="z-index: 9;position: absolute;top: -15rpx;right: -15rpx;" @click="removeImg(1,index)">
-							<u-icon name="close-circle-fill" color="#FFE60F" size="50rpx"></u-icon>
+							<u-icon name="close-circle-fill" color="#27AE60" size="50rpx"></u-icon>
 						</view>
 					</view>
 				</view> -->

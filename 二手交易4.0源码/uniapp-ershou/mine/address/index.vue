@@ -17,7 +17,7 @@
 				</view>
 				<view class="operate_bar flex sb alic">
 					<u-radio-group :value="item.addressDefault ? `${index}` : ''" @change="changeDefault($event,item)">
-						<u-radio label-size="26rpx" active-color="#FFE60F" :name="`${index}`">当前默认地址</u-radio>
+						<u-radio label-size="26rpx" active-color="#27AE60" :name="`${index}`">当前默认地址</u-radio>
 					</u-radio-group>
 					<view style="color:#999;font-size: 26rpx;" @click="showDialog(item.addressId)">删除</view>
 				</view>
@@ -226,7 +226,7 @@
 			position: fixed;
 			width: 90vw;
 			height: 100rpx;
-			background: #FFE60F;
+			background: #27AE60;
 			bottom: 50rpx;
 			left: 50%;
 			transform: translate(-50%);

@@ -150,7 +150,7 @@
 	.fhBtn {
 		width: calc(100% - 120rpx);
 		margin: 30rpx auto;
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 30rpx 0;
 		border-radius: 20rpx;
 		text-align: center;

@@ -180,7 +180,7 @@
 
 	@keyframes rotateBtn {
 		from {
-			background: #FFE60F;
+			background: #27AE60;
 			transform: rotate(0deg);
 		}
 
@@ -197,7 +197,7 @@
 		}
 
 		to {
-			background: #FFE60F;
+			background: #27AE60;
 			transform: rotate(0deg);
 		}
 	}

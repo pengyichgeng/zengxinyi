@@ -24,7 +24,7 @@
 						<view class="flex sb alic">
 							<view class="day_item flex-c alic" v-for="(item, index) in signinList" :key="index" @click="signin(item)">
 								<view class="day_pic flex-c alic se mb15"
-									:style="{border:gettime==item.checkInDate?'#FCE71A solid 1rpx':'none',background:gettime==item.checkInDate?'#FFFAD4':'none'}">
+									:style="{border:gettime==item.checkInDate?'#2ECC71 solid 1rpx':'none',background:gettime==item.checkInDate?'#FFFAD4':'none'}">
 									<text class="nowrap f28 bold">{{ item.goldCoins||'0' }}</text>
 
 									<image style="width: 48rpx;height: 48rpx;" v-if="item.signStatus&&item.signStatus ==  1"
@@ -413,7 +413,7 @@
 	}
 
 	.active {
-		background-color: #FCE71A !important;
+		background-color: #2ECC71 !important;
 		color: #000;
 		text-align: center;
 		border-radius: 40rpx;
@@ -454,7 +454,7 @@
 
 				&_active {
 					.day_pic {
-						background: #FFE60F !important;
+						background: #27AE60 !important;
 						color: #000 !important;
 					}
 

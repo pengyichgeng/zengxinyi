@@ -12,7 +12,7 @@
 					<view class="flex align-center padding" style="background: #fff;">
 						<image src="../../static/images/msg/alert.png" style="width: 88upx;height: 88upx;"></image>
 						<view class="text-sm margin-left-sm" style="color: #333;width: 84%;">
-							{{liaotian}}<text style="color: #FFE60F;"
+							{{liaotian}}<text style="color: #27AE60;"
 								@click="navigate('/pages/message/complain?complaintId='+byUserId+'&orderType=3')">去投诉</text>
 						</view>
 					</view>

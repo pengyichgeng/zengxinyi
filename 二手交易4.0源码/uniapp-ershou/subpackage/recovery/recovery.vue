@@ -1,6 +1,6 @@
 <template>
 	<view class="container recovery">
-		<v-navbar back-text="极速回收" bg-color="#FFF3BF"></v-navbar>
+		<v-navbar back-text="极速回收" bg-color="#A8E6CF"></v-navbar>
 		<!-- <view class="back"></view> -->
 		<view class="content back">
 			<view class="search">
@@ -317,7 +317,7 @@
 			z-index: 0;
 			width: 100%;
 			height: 200rpx;
-			background: linear-gradient(#FFF3BF, transparent);
+			background: linear-gradient(#A8E6CF, transparent);
 		}
 
 		.content {

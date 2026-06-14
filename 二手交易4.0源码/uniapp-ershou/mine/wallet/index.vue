@@ -69,7 +69,7 @@
 						</view>
 						<radio-group name="opentype" style="margin-left: 20upx;" @tap='selectWay1(1)'>
 							<label class="tui-radio">
-								<radio color="#FFE60F" :checked="opentype === 1 ? true : false" />
+								<radio color="#27AE60" :checked="opentype === 1 ? true : false" />
 							</label>
 						</radio-group>
 					</view>
@@ -80,7 +80,7 @@
 						</view>
 						<radio-group name="opentype" style="margin-left: 20upx;" @tap='selectWay1(2)'>
 							<label class="tui-radio">
-								<radio color="#FFE60F" :checked="opentype === 2 ? true : false" />
+								<radio color="#27AE60" :checked="opentype === 2 ? true : false" />
 							</label>
 						</radio-group>
 					</view>
@@ -783,12 +783,12 @@
 	}
 
 	.bgCol2 {
-		color: #FFE60F;
+		color: #27AE60;
 	}
 
 	.active {
-		border: 1px solid #FFE60F !important;
-		color: #FFE60F !important;
+		border: 1px solid #27AE60 !important;
+		color: #27AE60 !important;
 	}
 
 	.title_btn {
@@ -800,7 +800,7 @@
 	.btn {
 		width: 100%;
 		height: 88upx;
-		background: #FFE60F;
+		background: #27AE60;
 		border-radius: 44rpx;
 		text-align: center;
 		line-height: 88upx;

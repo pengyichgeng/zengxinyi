@@ -76,7 +76,7 @@
 					<view class="">
 						<view class="f30 c333 bold " style="display: flex;align-items: center;margin-bottom: 10rpx;">
 							<view class="" v-if="detail.isTop == 1&&detail.status == 1"
-								style="font-size: 24rpx;text-align: center;padding: 4rpx 0rpx;border-radius: 12rpx;color:#333;margin-right: 20rpx;background-color: #FFE60F;width: 100rpx;">
+								style="font-size: 24rpx;text-align: center;padding: 4rpx 0rpx;border-radius: 12rpx;color:#333;margin-right: 20rpx;background-color: #27AE60;width: 100rpx;">
 								置顶</view>
 							<view class="text_hid" style="width: 95%;">
 								{{detail.goods? detail.goods.goodTitle:detail.goodTitle}}
@@ -719,7 +719,7 @@
 
 <style lang="scss" scoped>
 	.xiugKc {
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		border-radius: 12rpx;
 		padding: 0 15rpx;
 		font-size: 22rpx;
@@ -762,7 +762,7 @@
 
 	.fhBtn_ {
 		width: 100%;
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 20rpx 0;
 		border-radius: 20rpx;
 		text-align: center;

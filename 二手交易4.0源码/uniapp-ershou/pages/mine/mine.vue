@@ -1,6 +1,6 @@
 <template>
 	<view class="container mine">
-		<v-navbar :tabbar-page="true" back-text="我的" bg-color="#FCE71A"></v-navbar>
+		<v-navbar :tabbar-page="true" back-text="我的" bg-color="#2ECC71"></v-navbar>
 		<view class="back"></view>
 		<u-cell-group :border="false">
 			<u-cell :border="false">
@@ -83,9 +83,9 @@
 			<image src="https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/14/745975f4a7dd1bd9bd4e9a205cd98717.png"
 				style="width: 100%;height: 100%; display: block;margin-bottom: 24rpx;"></image>
 			<view class="" style="position: absolute;top:13%;left: 6%;">
-				<view class="" style="font-size: 34rpx;color: #f49902;">您的信用分<text
+				<view class="" style="font-size: 34rpx;color: #1ABC9C;">您的信用分<text
 						style="font-weight: 800;font-size: 40rpx;">{{userDataInfo.creditScore}}</text></view>
-				<view class="" style="font-size: 30rpx;color: #f49902;">
+				<view class="" style="font-size: 30rpx;color: #1ABC9C;">
 					您已超越<text>{{userDataInfo.creditScorePercentile}}</text>用户
 				</view>
 			</view>
@@ -135,7 +135,7 @@
 						style="padding-top:20rpx;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;width: 350rpx;">
 						淘口令#快来捡漏【{{goodsInfo.goodTitle}}】</view>
 					<view @click="checkBtn"
-						style="background-color:#FFE60F;text-align: center;width: 100%;margin: auto;border-radius: 40rpx;padding: 15rpx 0;margin-top: 25rpx;">
+						style="background-color:#27AE60;text-align: center;width: 100%;margin: auto;border-radius: 40rpx;padding: 15rpx 0;margin-top: 25rpx;">
 						立即查看</view>
 				</view>
 				<image src="/static/images/guanbi.png" mode="" @click="close"
@@ -688,7 +688,7 @@
 
 	.confirm {
 		color: #333333;
-		background-color: #FCE71A;
+		background-color: #2ECC71;
 		border-radius: 30rpx;
 		padding: 15rpx 80rpx;
 	}
@@ -725,7 +725,7 @@
 		top: -12rpx;
 		z-index: 9;
 		padding: 0rpx 2rpx;
-		background: #f9ae3d;
+		background: #1ABC9C;
 		border-radius: 50rpx;
 		width: 50rpx;
 		height: 30rpx;
@@ -767,7 +767,7 @@
 			width: 100%;
 			top: 0;
 			height: 600rpx;
-			background: linear-gradient(#FCE71A 85%, transparent 100%);
+			background: linear-gradient(#2ECC71 85%, transparent 100%);
 		}
 
 		.grid_4_single {

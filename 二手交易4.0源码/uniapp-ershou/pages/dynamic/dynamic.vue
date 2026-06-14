@@ -17,7 +17,7 @@
 							<!-- #ifndef MP-WEIXIN -->
 							<view slot="center" class="nav_tabs" style="width: 100%;">
 							<!-- #endif -->
-								<u-tabs :list="categroyList" @click="categroyTabClick" lineColor="#FFE60F"></u-tabs>
+								<u-tabs :list="categroyList" @click="categroyTabClick" lineColor="#27AE60"></u-tabs>
 							</view>
 					</v-navbar>
 				</view>
@@ -136,7 +136,7 @@
 									style="padding-top:20rpx;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;width: 350rpx;">
 									淘口令#快来捡漏【{{goodsInfo.goodTitle}}】</view>
 								<view @click="checkBtn"
-									style="background-color:#FFE60F;text-align: center;width: 100%;margin: auto;border-radius: 40rpx;padding: 15rpx 0;margin-top: 25rpx;">
+									style="background-color:#27AE60;text-align: center;width: 100%;margin: auto;border-radius: 40rpx;padding: 15rpx 0;margin-top: 25rpx;">
 									立即查看</view>
 							</view>
 							<image src="/static/images/guanbi.png" mode="" @click="close"
@@ -764,7 +764,7 @@
 
 				.is_free {
 					padding: 4rpx 7rpx;
-					background: #FFE60F;
+					background: #27AE60;
 					font-size: 24rpx;
 					color: #000;
 					margin-right: 13rpx;

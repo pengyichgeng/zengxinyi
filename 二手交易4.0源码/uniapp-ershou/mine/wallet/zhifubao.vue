@@ -102,7 +102,7 @@
 
 	::v-deep.dlbutton {
 		border-radius: 50rpx !important;
-		background-color: #FFE60F !important;
+		background-color: #27AE60 !important;
 	}
 
 	.container {

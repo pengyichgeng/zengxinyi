@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<view class="icon flex align-center justify-center">
-			<u-icon name="info-circle-fill" color="#FFE60F" size="100"></u-icon>
+			<u-icon name="info-circle-fill" color="#27AE60" size="100"></u-icon>
 		</view>
 		<view class="title">
 			注销{{appName}}账号
@@ -65,7 +65,7 @@
 					content: '确认注销后，您将退出登录，并清除所有数据！',
 					cancelText: '我再想想',
 					confirmText: '确认注销',
-					confirmColor: '#FFE60F',
+					confirmColor: '#27AE60',
 					complete(ret) {
 						if (ret.confirm) {
 							let data = {
@@ -80,7 +80,7 @@
 									// 	content:'注销申请已提交，等待系统确认',
 									// 	showCancel:false,
 									// 	confirmText:'确认',
-									// 	confirmColor:'#FFE60F'
+									// 	confirmColor:'#27AE60'
 									// })
 									// uni.showToast({
 									// 	title:'注销申请已提交，等待系统确认',
@@ -170,7 +170,7 @@
 		font-size: 24rpx;
 
 		text {
-			color: #FFE60F;
+			color: #27AE60;
 		}
 	}
 
@@ -184,7 +184,7 @@
 			height: 88rpx;
 			border-radius: 16rpx;
 			color: #333333;
-			background-color: #FFE60F;
+			background-color: #27AE60;
 		}
 	}
 </style>

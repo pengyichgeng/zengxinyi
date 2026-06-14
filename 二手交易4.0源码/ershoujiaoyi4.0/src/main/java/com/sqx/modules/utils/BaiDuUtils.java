@@ -11,6 +11,11 @@ import java.io.IOException;
 
 @Slf4j
 @Component
+@Deprecated
+/**
+ * 已废弃 - 该类与地图定位无关，用于百度AI内容审核（文本/图片审核）。
+ * 如果项目中不再使用百度AI审核功能，可考虑移除。
+ */
 public class BaiDuUtils {
 
     private static CommonInfoService commonInfoService;

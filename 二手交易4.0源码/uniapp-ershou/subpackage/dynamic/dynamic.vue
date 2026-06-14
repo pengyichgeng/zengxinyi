@@ -53,7 +53,7 @@
 			<view class="pane_header" style="background-color: #F5F7FF;margin-bottom: 10rpx;">
 				<u-tabs
 					:list="[{ name: '商品'+dynamicInfo.goodsCount}, { name: '动态 '+dynamicInfo.trendsCount},{ name: '评论 '+dynamicInfo.commentsCount }]"
-					line-color="#FFE60F" line-width="63rpx" line-height="9rpx"
+					line-color="#27AE60" line-width="63rpx" line-height="9rpx"
 					:active-style="{ fontWeight: 'bold', color: '#333' }" @click="change" :scrollable="false"></u-tabs>
 			</view>
 		</view>
@@ -893,7 +893,7 @@
 
 				.is_free {
 					padding: 4rpx 7rpx;
-					background: #FFE60F;
+					background: #27AE60;
 					font-size: 24rpx;
 					color: #000;
 					margin-right: 13rpx;

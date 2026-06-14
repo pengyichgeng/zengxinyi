@@ -196,7 +196,7 @@
 		height: 30px;
 		font-size: 14px;
 		line-height: 30px;
-		background: #FFE60F;
+		background: #27AE60;
 	}
 
 	.container {
@@ -218,7 +218,7 @@
 		line-height: 80upx;
 		border-radius: 60upx;
 		margin-top: 32upx;
-		background: #FFE60F;
+		background: #27AE60;
 		font-size: 32upx;
 
 		&:after {

@@ -222,7 +222,7 @@
 	}
 
 	.active {
-		color: #FFE60F;
+		color: #27AE60;
 		font-size: 32upx;
 		font-weight: bold;
 	}

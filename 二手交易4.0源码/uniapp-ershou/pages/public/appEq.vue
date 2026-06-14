@@ -12,7 +12,7 @@
 			<view style="margin-top: 300upx;text-align: center"><text
 					style="color: #666666;font-size: 32upx;font-weight: 400;"></text></view>
 			<view style="color: #333333;margin-top: 20upx;font-weight: 600;font-size: 38upx;"></view>
-			<!-- <view style="margin-top: 40upx;background: #FFE60F ;height: 10upx;width: 60upx;margin-left: 46%;"></view> -->
+			<!-- <view style="margin-top: 40upx;background: #27AE60 ;height: 10upx;width: 60upx;margin-left: 46%;"></view> -->
 		</view>
 		<view id="shareit" v-if="show_share" @tap="closeShare">
 			<!-- <image class="arrow" src="https://renwu.xiansqx.com/img/20210813/9aa484db4c60458f86deb2a8ab6fe400.png">
@@ -260,7 +260,7 @@
 		color: #FFFFFF;
 		font-size: 38upx;
 		font-weight: 500;
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		// &:after {
 		// 	border-radius: 60px;
 		// }

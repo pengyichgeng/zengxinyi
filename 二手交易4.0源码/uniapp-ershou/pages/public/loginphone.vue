@@ -43,13 +43,13 @@
 			<view class="footer">
 				<u-checkbox-group placement="column" @change="checkboxChange">
 					<u-checkbox shape="circle" :customStyle="{marginBottom: '1px'}" size="13" v-model="checkboxValue1"
-						activeColor="#ffe60f" :name="label">
+						activeColor="#27ae60" :name="label">
 					</u-checkbox>
 				</u-checkbox-group>
 				<text style="margin-left: 10upx;">登录/注册代表你同意</text>
-				<navigator url="/mine/setting/mimi" open-type="navigate"><text style="color: #FFE60F;">《隐私政策》</text>及
+				<navigator url="/mine/setting/mimi" open-type="navigate"><text style="color: #27AE60;">《隐私政策》</text>及
 				</navigator>
-				<navigator url="/mine/setting/xieyi?type=177" open-type="navigate"><text style="color: #FFE60F;">《注册协议》</text>
+				<navigator url="/mine/setting/xieyi?type=177" open-type="navigate"><text style="color: #27AE60;">《注册协议》</text>
 				</navigator>
 			</view>
 			<!-- 	<view style="margin-top: 32px;text-align: center">
@@ -240,7 +240,7 @@
 	}
 
 	::v-deep.vercode {
-		color: #FFE60F;
+		color: #27AE60;
 	}
 
 	.container {
@@ -308,7 +308,7 @@
 		line-height: 88upx;
 		border-radius: 60upx;
 		margin-top: 120upx;
-		background: #FFE60F;
+		background: #27AE60;
 		color: #fff;
 		font-size: 32upx;
 		color: #333333 !important;

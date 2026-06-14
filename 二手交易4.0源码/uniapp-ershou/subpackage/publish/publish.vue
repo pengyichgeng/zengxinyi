@@ -12,7 +12,7 @@
 						v-for="(item,index) in goodInfo.contentImage" :key="index">
 						<image :src="item" style="width: 100%;height: 100%;border-radius: 12rpx;" mode="aspectFill"></image>
 						<view style="z-index: 9;position: absolute;top: -15rpx;right: -15rpx;" @click="removeImg(0,index)">
-							<u-icon name="close-circle-fill" color="#FFE60F" size="50rpx"></u-icon>
+							<u-icon name="close-circle-fill" color="#27AE60" size="50rpx"></u-icon>
 						</view>
 					</view>
 					<view class="flex"
@@ -31,7 +31,7 @@
 						<!-- #endif -->
 						<view style="z-index: 9;position: absolute;top: -15rpx;right: -15rpx;width: 50rpx;height: 50rpx;"
 							@click="removeImg(1,index)">
-							<u-icon name="close-circle-fill" color="#FFE60F" size="50rpx"></u-icon>
+							<u-icon name="close-circle-fill" color="#27AE60" size="50rpx"></u-icon>
 						</view>
 					</view>
 					<view class="upload_style flex-c alic jc" @click="chooseVideoImage"
@@ -46,7 +46,7 @@
 				<text class="f24 c666" style="margin-top: 14rpx;">添加图片</text>
 			</view> -->
 
-			<v-button type="disabled" :bold="false" width="182rpx" height="56rpx" v-if="!location.city" @click="addLocation">
+			<v-button type="disabled" :bold="false" width="182rpx" height="56rpx" v-if="!location.text" @click="addLocation">
 				<view class="flex alic">
 					<image src="https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/15/82926ff3a675ae42a617b613d3c44f59.png"
 						mode="scaleToFill" class="p_local"></image>
@@ -57,14 +57,14 @@
 				<view class="flex alic">
 					<image src="https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/15/82926ff3a675ae42a617b613d3c44f59.png"
 						mode="scaleToFill" class="p_local"></image>
-					<text class="f26 c666 nowrap" style="margin-left: 14rpx;">{{location.city}}</text>
+					<text class="f26 c666 nowrap" style="margin-left: 14rpx;">{{location.text}}</text>
 				</view>
 			</v-button>
 		</view>
 		<view
 			style="background-color: #ffffff;margin: 0 auto;margin-bottom: 22rpx;background: #fff;width: calc(100% - 60rpx);border-radius: 30rpx;margin-bottom: 200rpx;padding:0 30rpx;padding-top: 25rpx;">
 			<view style="display: flex;align-items: center;justify-content:flex-end;">
-				<u-checkbox-group v-model="checkboxValue1" placement="row" shape="circle" active-color="#FFE60F"
+				<u-checkbox-group v-model="checkboxValue1" placement="row" shape="circle" active-color="#27AE60"
 					icon-size="24rpx">
 					<u-checkbox :customStyle="{ marginBottom: '8px' }" v-for="(item, index) in checkboxList" :key="index"
 						:label="item.name" :name="item.name" @change="checkboxChange($event,item)">
@@ -269,11 +269,6 @@
 				申请(获取相册/相机)权限，便于您使用该功能用于发布商品展示给附近用户
 			</view>
 		</u-popup>
-		<u-popup :show="isShowTips" mode="top" :closeOnClickOverlay="true">
-			<view class="tips">
-				申请(获取定位)权限，便于您使用该功能用于发布商品展示给附近用户
-			</view>
-		</u-popup>
 	</view>
 </template>
 
@@ -312,12 +307,10 @@
 				showPopup: false,
 				icons: Object.freeze(icons),
 				location: {
-					city: '',
+				text: '',
 
-				},
-				lng: '',
-				lat: '',
-				deliveryShow: false,
+			},
+			deliveryShow: false,
 				deliveryList: [
 					[{
 						label: '邮寄',
@@ -354,7 +347,6 @@
 				allGglist: [], //所有的规格
 				recoveryId: '',
 				timer: '',
-				isShowTips: false,
 				isShowTipXc: false,
 				showAllFl: false,
 				searchPopupFl: '',
@@ -805,118 +797,20 @@
 					}
 				});
 			},
-			openAppSettings() {
-				uni.showModal({
-					title: '提示',
-					content: '您已拒绝APP获取定位权限,该功能需要定位才能使用',
-					confirmText: '开启',
-					success: e => {
-						if (e.confirm) {
-							uni.openAppAuthorizeSetting({
-								success(res) {
-									console.log(res)
-								}
-							})
-						}
-					}
-				});
-			},
 			// 选择地址
 			addLocation() {
 				let that = this;
-				// #ifdef APP
-				// 在弹出选择弹框之前先判断一下是否获取了相册权限
-				const sysInfo = uni.getSystemInfoSync()
-				if (sysInfo.osName == 'ios') { //ios
-
-				} else { //安卓
-					console.log('走这里了')
-					var Manifest = plus.android.importClass("android.Manifest");
-					var MainActivity = plus.android.runtimeMainActivity();
-					let flag = MainActivity.checkSelfPermission(Manifest.permission
-						.ACCESS_FINE_LOCATION)
-					console.log(flag); // 查看是否拥有相机权限 -1/0
-					if (flag == -1) { //没有授权
-						that.isShowTips = true
-						plus.android.requestPermissions(['android.permission.ACCESS_FINE_LOCATION'], (
-							success) => {
-							if (success.deniedAlways && success.deniedAlways.length > 0) {
-								that.isShowTips = true
-								uni.showModal({
-									title: '获取您的位置信息',
-									content: '您是否允许码兄申请(获取定位)权限，便于您使用该功能用于查看附近商品',
-									success: function(res) {
-										if (res.confirm) {
-											uni.openAppAuthorizeSetting({
-												success(res) {
-													console.log(res)
-												}
-											})
-										} else if (res.cancel) {
-											// console.log('用户点击取消');
-										}
-										that.isShowTips = false
-									}
-								});
-
-							} else {
-								that.isShowTips = false
-							}
-						}, (err) => {
-							console.log(err)
-							that.isShowTips = false
-						})
-						return
-					} else {
-						that.isShowTips = false
-					}
-				}
-				that.isShowTips = false
-				uni.getLocation({
-					type: 'gcj02',
+				uni.showModal({
+					title: '请输入地址',
+					content: '',
+					editable: true,
+					placeholderText: '请输入您的地址',
 					success: function(res) {
-						console.log('当前位置信息：' + res);
-						console.log('当前位置的经度：' + res.longitude);
-						console.log('当前位置的纬度：' + res.latitude);
-						that.lng = res.longitude
-						that.lat = res.latitude
-						console.log(res, '99999999')
-						that.selectCity(res.longitude, res.latitude);
+						if (res.confirm && res.content) {
+							that.location.text = res.content
+						}
 					}
 				});
-				// #endif
-				// #ifndef APP
-				uni.getLocation({
-					type: 'gcj02',
-					success: function(res) {
-						console.log('当前位置信息：' + res);
-						console.log('当前位置的经度：' + res.longitude);
-						console.log('当前位置的纬度：' + res.latitude);
-						that.lng = res.longitude
-						that.lat = res.latitude
-						console.log(res, '99999999')
-						that.selectCity(res.longitude, res.latitude);
-					}
-				});
-				// #endif
-			},
-			// 获取城市
-			selectCity(longitude, latitude) {
-				let data = {
-					lat: latitude,
-					lng: longitude
-				}
-				this.$Request.getT('/app/Login/selectCity', data).then(res => {
-					if (res.code == 0) {
-						this.location = res.data
-						console.log(this.location, 'this.location')
-					} else {
-						uni.showToast({
-							title: res.msg,
-							icon: 'none'
-						})
-					}
-				})
 			},
 			descriptionText(e) {
 				console.log(e, "2222222222")
@@ -1160,16 +1054,14 @@
 					return
 				}
 				let data = {
-					lng: this.lng,
-					lat: this.lat,
 					skuList: skuList,
 					goodTitle: this.goodInfo.description, //描述，
 					coverImg: this.goodInfo.contentImage[0],
 					descImg: this.goodInfo.contentImage.toString(), //描述图
-					city: this.location.city,
-					district: this.location.district,
-					province: this.location.province,
-					address: this.location.formatted_address,
+					city: '',
+					district: '',
+					province: '',
+					address: this.location.text,
 					goodPrice: this.goodInfo.price ? this.goodInfo.price : '0',
 					delivery: this.goodInfo.deliveryId,
 					degree: this.goodInfo.degree,
@@ -1343,7 +1235,7 @@
 	}
 
 	.fabBtn {
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		color: #333333;
 		margin: 30rpx auto;
 		padding: 0 30rpx;

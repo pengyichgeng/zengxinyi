@@ -1,6 +1,6 @@
 <template>
 	<view class="bonus-main">
-		<!-- <u-tabs :list="list" :is-scroll="false" lineColor="#FFE60F" :current="current" @change="change"></u-tabs> -->
+		<!-- <u-tabs :list="list" :is-scroll="false" lineColor="#27AE60" :current="current" @change="change"></u-tabs> -->
 		<view class="list-item" v-if="matchdata.length>0" :show-arrow="false" v-for="(item, index) in matchdata"
 			:key="index">
 			<view class="list-item-wrap">

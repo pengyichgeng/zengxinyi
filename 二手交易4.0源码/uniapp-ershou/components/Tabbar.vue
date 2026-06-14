@@ -144,7 +144,7 @@
 <style lang="scss" scoped>
 	@keyframes rotateBtn {
 		from {
-			background: #FFE60F;
+			background: #27AE60;
 			transform: rotate(0deg);
 		}
 
@@ -160,7 +160,7 @@
 		top: 0;
 		z-index: 9;
 		padding: 0rpx 2rpx;
-		background: #f9ae3d;
+		background: #1ABC9C;
 		border-radius: 50rpx;
 		width: 50rpx;
 		height: 30rpx;
@@ -177,7 +177,7 @@
 		}
 
 		to {
-			background: #FFE60F;
+			background: #27AE60;
 			transform: rotate(0deg);
 		}
 	}
@@ -250,7 +250,7 @@
 		width: 100rpx;
 		height: 100rpx;
 		border-radius: 50%;
-		background: #FFE60F;
+		background: #27AE60;
 	}
 
 	.ynq-tabbar {
@@ -282,7 +282,7 @@
 				border-radius: 100%;
 				width: 140rpx;
 				height: 140rpx;
-				background-color: #FFE60F;
+				background-color: #27AE60;
 				padding: 20rpx;
 				z-index: 10;
 				transform: scale(0.65) translate(-78%, -15%);

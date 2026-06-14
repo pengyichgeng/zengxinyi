@@ -32,7 +32,6 @@
             "Record" : {},
             "Push" : {},
             "Share" : {},
-            "Maps" : {},
             "VideoPlayer" : {},
             "Camera" : {}
         },
@@ -86,24 +85,14 @@
                     "NSPhotoLibraryUsageDescription" : "该应用需要读取你的相册，用于动态发布，活动创建，头像上传，如果不允许，你将无法使用此功能。",
                     "NSPhotoLibraryAddUsageDescription" : "该应用需要读取你的APP写入照片？，如果不允许，你将无法保存图片到本地。",
                     "NSCameraUsageDescription" : "该应用中需要使用你的相机，用于扫一扫和拍照功能，如果不允许，你将无法使用此功能。",
-                    "NSLocationAlwaysAndWhenInUseUsageDescription" : "该应用需要使用你的位置？如果不允许，你将无法获取到您所在位置附近动态和活动。",
                     "NSAppleMusicUsageDescription" : "该应用需要您的同意,才能访问媒体资料库权限，如果不允许，你将无法从系统相册选择照片发布需求和修改头像",
                     "NSLocalNetworkUsageDescription" : "该应用需要使用你的本地网络权限？如果不允许，你将无法获取在线内容。",
-                    "NSLocationAlwaysUsageDescription" : "该应用需要使用你的位置？如果不允许，你将无法获取到您所在位置附近动态和活动。",
-                    "NSLocationWhenInUseUsageDescription" : "该应用需要使用你的位置？如果不允许，你将无法获取到您所在位置附近动态和活动。",
                     "NSMicrophoneUsageDescription" : "该应用需要使用你的麦克风？如果不允许，你将无法使用语音等功能。",
                     "NSSpeechRecognitionUsageDescription" : "该应用需要使用你的语音系统？如果不允许，你将无法使用语音等功能。"
                 }
             },
             /* SDK配置 */
             "sdkConfigs" : {
-                "maps" : {
-                    "amap" : {
-                        "name" : "amapB6suWzr5h",
-                        "appkey_ios" : "c2516b5a047d009bed1bf204870a03ce",
-                        "appkey_android" : "23c463f67fd246daa1817065f540278c"
-                    }
-                },
                 "payment" : {
                     "alipay" : {
                         "__platform__" : [ "ios", "android" ]
@@ -171,13 +160,7 @@
         "optimization" : {
             "subPackages" : true
         },
-        "libVersion" : "latest",
-        "permission" : {
-            "scope.userLocation" : {
-                "desc" : "你的位置信息将用于小程序定位"
-            }
-        },
-        "requiredPrivateInfos" : [ "getLocation", "chooseLocation" ]
+        "libVersion" : "latest"
     },
     "mp-alipay" : {
         "usingComponents" : true
@@ -197,18 +180,6 @@
                 }
             },
             "https" : false
-        },
-        "sdkConfigs" : {
-            "maps" : {
-                "qqmap" : {
-                    "key" : "DU7BZ-S6GCJ-Y46FR-XIEGB-4EKBZ-ZMFA4"
-                },
-                "amap" : {
-                    "key" : "",
-                    "securityJsCode" : "",
-                    "serviceHost" : ""
-                }
-            }
         },
         "router" : {
             "mode" : "history"

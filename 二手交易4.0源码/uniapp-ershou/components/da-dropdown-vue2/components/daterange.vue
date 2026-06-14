@@ -234,7 +234,7 @@
 				left: 0;
 				z-index: 0;
 				content: '';
-				background-color: #FFE60F !important;
+				background-color: #27AE60 !important;
 				// opacity: 0.05;
 			}
 		}

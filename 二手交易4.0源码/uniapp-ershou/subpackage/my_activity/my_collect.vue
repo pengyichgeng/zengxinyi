@@ -434,7 +434,7 @@
 
 				.is_free {
 					padding: 4rpx 7rpx;
-					background: #FFE60F;
+					background: #27AE60;
 					font-size: 24rpx;
 					color: #000;
 					margin-right: 13rpx;

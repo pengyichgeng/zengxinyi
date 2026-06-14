@@ -331,7 +331,7 @@
 	}
 
 	.fabBtn {
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		color: #333333;
 		margin: 30rpx auto;
 		padding: 0 30rpx;
@@ -375,7 +375,7 @@
 	}
 
 	::v-deep.active {
-		background-color: #FFE60F !important;
+		background-color: #27AE60 !important;
 	}
 
 	::v-deep.custom-tabs .left-tab .tab-item::after {
@@ -407,7 +407,7 @@
 	.fhBtn {
 		width: calc(100% - 120rpx);
 		margin: 30rpx auto;
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 30rpx 0;
 		border-radius: 20rpx;
 		text-align: center;

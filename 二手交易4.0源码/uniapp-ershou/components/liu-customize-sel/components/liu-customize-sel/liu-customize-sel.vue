@@ -303,7 +303,7 @@
 	.sel-title-item-true {
 		font-size: 30rpx;
 		font-weight: 700;
-		color: #FFE60F;
+		color: #27AE60;
 
 	}
 
@@ -362,7 +362,7 @@
 		border-radius: 16rpx;
 		margin: 24rpx;
 		font-size: 24rpx;
-		background-color: #FFE60F !important;
+		background-color: #27AE60 !important;
 		color: #333333 !important;
 		height: 48rpx;
 		line-height: 48rpx;

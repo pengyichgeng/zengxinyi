@@ -77,7 +77,7 @@
 				style="text-align: center;line-height: 70rpx;background-color:#E6E6E6;width:300rpx;border-radius: 40rpx;margin-top: 25rpx;">
 				联系TA</view>
 			<view class=" f28 c333 " @click="showPopup = true"
-				style="text-align: center;line-height: 70rpx;background-color:#FFE60F;width:300rpx;border-radius: 40rpx;margin-top: 25rpx;">
+				style="text-align: center;line-height: 70rpx;background-color:#27AE60;width:300rpx;border-radius: 40rpx;margin-top: 25rpx;">
 				修改金额
 			</view>
 		</view>
@@ -265,7 +265,7 @@
 	}
 
 	.fabBtn {
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		color: #333333;
 		margin: 30rpx auto;
 		padding: 0 30rpx;
@@ -323,7 +323,7 @@
 	.fhBtn {
 		width: calc(100% - 120rpx);
 		margin: 30rpx auto;
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		padding: 30rpx 0;
 		border-radius: 20rpx;
 		text-align: center;
@@ -341,7 +341,7 @@
 			// left: 0;
 			width: 100%;
 			height: 321rpx;
-			// background:  #FFE60F;
+			// background:  #27AE60;
 			// z-index: 0;
 		}
 

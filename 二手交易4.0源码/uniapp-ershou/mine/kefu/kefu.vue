@@ -4,7 +4,7 @@
 			<view style="font-size: 38upx;">添加客服咨询</view>
 			<view style="font-size: 32upx;margin: 32upx 0;">{{weixin}}</view>
 			<view v-if="weixin" @click="copyHref"
-				style="background: #FFE60F;width: 180rpx;margin:auto;font-size: 30upx;color: #333333;padding: 4upx 20upx;border-radius: 24upx;">
+				style="background: #27AE60;width: 180rpx;margin:auto;font-size: 30upx;color: #333333;padding: 4upx 20upx;border-radius: 24upx;">
 				一键复制</view>
 			<image @click="saveImg" mode="aspectFit" style="margin-top: 32upx" :src="image"></image>
 			<view style="font-size: 28upx;margin-top: 32upx" v-if="isWeiXin">{{ isWeiXin ? '长按识别上方二维码' : '' }}</view>

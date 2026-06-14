@@ -1,7 +1,6 @@
- // #FFE60F: #FFE60F;
-// $default-back: #F5F7FF;
+ // 原主题颜色注释，已替换
 
-@mixin #FFE60F($row) {
+@mixin ellipsis($row) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: $row;

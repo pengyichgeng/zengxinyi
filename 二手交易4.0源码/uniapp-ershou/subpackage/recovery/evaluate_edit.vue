@@ -353,7 +353,7 @@
 		}
 
 		.active_ {
-			background:  #FFE60F !important;
+			background:  #27AE60 !important;
 			color: #fff;
 		}
 

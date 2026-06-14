@@ -119,7 +119,7 @@
 				top: -15rpx;
 				z-index: 9;
 				padding: 0rpx 2rpx;
-				background: #f9ae3d;
+				background: #1ABC9C;
 				border-radius: 50rpx;
 				width: 50rpx;
 				height: 30rpx;
@@ -146,7 +146,7 @@
 					width: 0;
 					opacity: 0;
 					border-radius: 8rpx;
-					background-color: #FFE60F;
+					background-color: #27AE60;
 					transition: all .4s;
 				}
 			}

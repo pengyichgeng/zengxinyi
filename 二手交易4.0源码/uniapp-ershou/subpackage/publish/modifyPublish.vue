@@ -12,7 +12,7 @@
 						v-for="(item,index) in goodInfo.descImg" :key="index">
 						<image :src="item" style="width: 100%;height: 100%;border-radius: 12rpx;" mode="aspectFill"></image>
 						<view style="z-index: 9;position: absolute;top: -15rpx;right: -15rpx;" @click="removeImg(0,index)">
-							<u-icon name="close-circle-fill" color="#FFE60F" size="50rpx"></u-icon>
+							<u-icon name="close-circle-fill" color="#27AE60" size="50rpx"></u-icon>
 						</view>
 					</view>
 					<view class="flex"
@@ -21,7 +21,7 @@
 						<video id="myVideo" enable-danmu danmu-btn :src="item" controls
 							style="width:180rpx;height: 210rpx;border-radius: 12rpx;margin-bottom: 10rpx;"></video>
 						<view style="z-index: 9;position: absolute;top: -15rpx;right: -15rpx;" @click="removeImg(1,index)">
-							<u-icon name="close-circle-fill" color="#FFE60F" size="50rpx"></u-icon>
+							<u-icon name="close-circle-fill" color="#27AE60" size="50rpx"></u-icon>
 						</view>
 					</view>
 					<view class="upload_style flex-c alic jc" @click="chooseVideoImage"
@@ -48,7 +48,7 @@
 		<view
 			style="background-color: #ffffff;margin: 0 auto;margin-bottom: 22rpx;background: #fff;width: calc(100% - 60rpx);border-radius: 30rpx;margin-bottom: 200rpx;padding:0 30rpx;padding-top: 25rpx;">
 			<view style="display: flex;align-items: center;justify-content:flex-end;">
-				<u-checkbox-group v-model="checkboxValue1" placement="row" shape="circle" active-color="#FFE60F"
+				<u-checkbox-group v-model="checkboxValue1" placement="row" shape="circle" active-color="#27AE60"
 					icon-size="24rpx">
 					<u-checkbox :customStyle="{ marginBottom: '8px' }" v-for="(item, index) in checkboxList" :key="index"
 						:label="item.name" :name="item.name" @change="checkboxChange($event,item)">
@@ -1388,7 +1388,7 @@
 	}
 
 	.fabBtn {
-		background-color: #FFE60F;
+		background-color: #27AE60;
 		color: #333333;
 		margin: 30rpx auto;
 		padding: 0 30rpx;

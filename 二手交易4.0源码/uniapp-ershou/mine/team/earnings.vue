@@ -11,15 +11,15 @@
 				<view class="flex align-center justify-between">
 					<!-- @click="navigate('/mine/wallet/index')" 如果有提现的话跳转 -->
 					<view class="text-center padding-left-sm" @click="navigate('/mine/wallet/index')">
-						<view style=" font-size: 40rpx;color:#FFE60F;">{{ teamMoney }}</view>
+						<view style=" font-size: 40rpx;color:#27AE60;">{{ teamMoney }}</view>
 						<view style="font-size: 28rpx;margin-top: 10rpx;">总收益</view>
 					</view>
 					<view class="text-center">
-						<view style="font-size: 40rpx;color:#FFE60F;">{{ oneTeamMoney }}</view>
+						<view style="font-size: 40rpx;color:#27AE60;">{{ oneTeamMoney }}</view>
 						<view style="font-size: 28rpx;margin-top: 10rpx;">一级收益</view>
 					</view>
 					<view class="text-center">
-						<view style="font-size: 40rpx;color:#FFE60F;">{{ twoTeamMoney }}</view>
+						<view style="font-size: 40rpx;color:#27AE60;">{{ twoTeamMoney }}</view>
 						<view style="font-size: 28rpx;margin-top: 10rpx;">二级收益</view>
 					</view>
 				</view>
@@ -209,7 +209,7 @@
 		width: 280rpx;
 		text-align: center;
 		// background: fd6f4b;
-		background: linear-gradient(90deg, #FFE60F 0%, #FFE60F 100%);
+		background: linear-gradient(90deg, #27AE60 0%, #27AE60 100%);
 		border-radius: 35upx;
 		padding: 16upx 45upx;
 		color: #FFFFFF;
@@ -251,7 +251,7 @@
 		height: 80rpx;
 		line-height: 80rpx;
 		text-align: center;
-		background: #FFE60F;
+		background: #27AE60;
 		// color: #FFFFFF;
 		border-radius: 50rpx;
 	}
@@ -266,8 +266,8 @@
 	}
 
 	.tui-tab-item-title-active {
-		border-bottom: 1px solid#FFE60F;
-		color: #FFE60F;
+		border-bottom: 1px solid#27AE60;
+		color: #27AE60;
 		font-size: 32upx;
 		font-weight: bold;
 		border-bottom-width: 6upx;
@@ -307,7 +307,7 @@
 
 			&.current {
 				// color: $base-color;
-				background-color: #FFE60F;
+				background-color: #27AE60;
 				color: #333333;
 
 				&:after {

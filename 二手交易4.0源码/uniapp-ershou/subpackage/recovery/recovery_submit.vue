@@ -29,7 +29,7 @@
 				<u-cell-group :border="false">
 					<u-cell title="回收方式">
 						<scroll-view slot="label" :scroll-x="true" style="width:100%">
-							<u-radio-group v-model="checkboxValue1" placement="row" shape="circle" active-color="#FFE60F"
+							<u-radio-group v-model="checkboxValue1" placement="row" shape="circle" active-color="#27AE60"
 								icon-size="24rpx">
 								<u-radio :customStyle="{ marginBottom: '8px' }" v-for="(item, index) in checkboxList" :key="index"
 									:label="item.name" :name="item.name" @change="checkboxChange($event,item)">
@@ -106,7 +106,7 @@
 					src="https://api.shengqianxiong.com.cn/img/20201112/1e9102fc891f4d86a13c7b2ba6921cba.png"
 					style="width: 36upx;height: 36upx;"></image>
 				<text style="margin-left: 10upx;margin-right: 0;">我已阅读并同意</text>
-				<navigator url="/mine/setting/xieyi?type=511" open-type="navigate" style="color: #FFE60F;">《平台信用回收用户须知》
+				<navigator url="/mine/setting/xieyi?type=511" open-type="navigate" style="color: #27AE60;">《平台信用回收用户须知》
 				</navigator>
 			</view>
 			<view class="flex jc">
@@ -310,7 +310,7 @@
 			right: 0;
 			top: 0;
 			height: 400rpx;
-			background: linear-gradient(#FFF3BF 70%, transparent 100%);
+			background: linear-gradient(#A8E6CF 70%, transparent 100%);
 			z-index: 0;
 		}
 
@@ -341,7 +341,7 @@
 				height: 50rpx;
 
 				.current_step {
-					background: #FFE60F !important;
+					background: #27AE60 !important;
 					font-weight: bold;
 				}
 
