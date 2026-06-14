@@ -39,7 +39,7 @@
 						pagePath: '/pages/index/index'
 					},
 					{
-						text: "动态",
+						text: "趣超市",
 						iconPath: "/static/tabbar/dynamic.png",
 						selectedIconPath: "/static/tabbar/dynamic_active.png",
 						pagePath: '/pages/dynamic/dynamic'

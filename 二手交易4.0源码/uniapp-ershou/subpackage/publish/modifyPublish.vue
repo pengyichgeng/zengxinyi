@@ -178,6 +178,36 @@
 					</view>
 				</view>
 			</view>
+			<!-- 传承码 - 物品故事 -->
+			<view class="legacy-section" style="padding: 20rpx 0; border-top: 1rpx solid #e5e5e5; margin-top: 10rpx;">
+				<view class="f28 c333 bold" style="margin-bottom: 16rpx; display: flex; align-items: center;">
+					<u-icon name="edit-pen" color="#27AE60" size="32rpx" style="margin-right: 8rpx;"></u-icon>
+					<text>物品故事</text>
+				</view>
+				<u--textarea
+					v-model="goodInfo.legacyStory"
+					placeholder="不超过500字，写下这件物品陪伴你的故事..."
+					:maxlength="500"
+					height="160rpx"
+					count
+					border="surround"
+				/>
+			</view>
+			<!-- 传承码 - 给下一任主人的话 -->
+			<view class="legacy-section" style="padding: 10rpx 0 20rpx 0;">
+				<view class="f28 c333 bold" style="margin-bottom: 16rpx; display: flex; align-items: center;">
+					<u-icon name="chat" color="#27AE60" size="32rpx" style="margin-right: 8rpx;"></u-icon>
+					<text>给下一任主人的话</text>
+				</view>
+				<u--textarea
+					v-model="goodInfo.legacyMessage"
+					placeholder="不超过200字"
+					:maxlength="200"
+					height="120rpx"
+					count
+					border="surround"
+				/>
+			</view>
 		</view>
 		<view class="" style="height: 120rpx;"></view>
 		<view class="footer">
@@ -344,7 +374,9 @@
 				AllFlList: [],
 				flIndex: -1,
 				AllFlItemList: [],
-				flItemIndex: -1
+				flItemIndex: -1,
+				legacyStory: '', //物品故事
+				legacyMessage: '' //给下一任主人的话
 			}
 		},
 		onLoad(option) {
@@ -751,9 +783,10 @@
 						if (this.goodInfo.recoveryId) {
 							this.getSpecificationsList()
 						}
-						if (!res.data.data.firstTypeId) {
-							this.getFlSecordList(res.data.data.typeId)
-						} else {
+						this.loadLegacyStory()
+					if (!res.data.data.firstTypeId) {
+						this.getFlSecordList(res.data.data.typeId)
+					} else {
 							this.getFlSecordList(res.data.data.firstTypeId)
 						}
 						console.log(res.data, "res.datares.data")
@@ -1145,6 +1178,15 @@
 					}
 				})
 			},
+			// 加载传承故事
+			loadLegacyStory() {
+				this.$Request.getT('/app/legacy/getCodeByGoodId?goodId=' + this.goodId).then(res => {
+					if (res.code == 0 && res.data) {
+						this.legacyStory = res.data.story || ''
+						this.legacyMessage = res.data.message || ''
+					}
+				})
+			},
 			// 发布闲置
 			saveRelease() {
 				let skuList = [];
@@ -1254,6 +1296,18 @@
 							title: '修改成功',
 							icon: 'none'
 						})
+						// 如果填写了故事或留言，更新传承码内容
+						if ((this.legacyStory && this.legacyStory.trim()) || (this.legacyMessage && this.legacyMessage.trim())) {
+							this.$Request.postT('/app/legacy/updateStory', {
+								id: this.goodId,
+								story: this.legacyStory || '',
+								message: this.legacyMessage || ''
+							}).then(legacyRes => {
+								if (legacyRes.code == 0) {
+									console.log('传承故事更新成功')
+								}
+							})
+						}
 						setTimeout(() => {
 							uni.navigateBack()
 						}, 500)

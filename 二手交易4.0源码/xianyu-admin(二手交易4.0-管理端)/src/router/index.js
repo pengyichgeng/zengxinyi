@@ -110,6 +110,9 @@ const mainRoutes = {
 		{path: '/goldCoin', component: _import('shopManage/goldCoin'), name: 'goldCoin', meta: {title: '金币明细', isTab: true}},
 		// 2025.03.06 4.0版 新增
 		{path: '/inventoryControl', component: _import('shopManage/inventoryControl'), name: 'inventoryControl', meta: {title: '库存管理', isTab: true}},
+		// 趣超市模块
+		{path: '/funMarket/treasureManage', component: _import('funMarket/treasureManage'), name: 'FunTreasureManage', meta: {title: '宝藏管理', isTab: true}},
+		{path: '/funMarket/submissionManage', component: _import('funMarket/submissionManage'), name: 'FunSubmissionManage', meta: {title: '提交审核', isTab: true}},
 		
 		
 		

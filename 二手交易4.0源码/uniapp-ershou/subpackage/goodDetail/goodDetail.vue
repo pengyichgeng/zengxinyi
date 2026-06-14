@@ -52,6 +52,21 @@
 			<view class="good" style="padding: 0 30rpx;">
 				<view class="desc" style="margin: 20rpx 0;padding: 0;">{{goodInfo.goodTitle||''}}</view>
 			</view>
+			<!-- 传承码信息 -->
+			<view class="legacy-info" v-if="legacyCode"
+				style="margin: 0 30rpx 20rpx 30rpx; background: linear-gradient(135deg, #A8E6CF, #2ECC71); border-radius: 16rpx; padding: 24rpx;"
+				@click="routerUrlTab('/subpackage/legacy/storyDetail?code=' + legacyCode)">
+				<view class="flex sb alic">
+					<view class="flex alic">
+						<u-icon name="clock" color="#fff" size="32rpx" style="margin-right: 12rpx;"></u-icon>
+						<text class="f28 bold cfff">此物品有传承故事</text>
+					</view>
+					<view class="flex alic">
+						<text class="f24 cfff" style="background: rgba(255,255,255,0.3); padding: 6rpx 16rpx; border-radius: 20rpx;">查看故事</text>
+						<u-icon name="arrow-right" color="#fff" size="24rpx"></u-icon>
+					</view>
+				</view>
+			</view>
 			<!-- 分类typeId  品牌brandId 成色degreeId -->
 			<view class="" style="padding: 30rpx 30rpx 10rpx 30rpx;display: flex;align-items: center;">
 				<scroll-view class="bf scroll_tab" :scroll-x="true"
@@ -371,7 +386,8 @@
 				hfshowPopup: false,
 				commentTextHf: '', //回复内容
 				byUserId: '',
-				commentListIndex: 0
+				commentListIndex: 0,
+				legacyCode: '' //传承码
 			}
 		},
 		computed: {
@@ -971,6 +987,7 @@
 							}
 							console.log(this.goodInfo.imgVedioList, "this.goodInfo.imgVedioList ")
 							this.checkGoods()
+							this.getLegacyCode()
 							this.shareInfo.title = that.goodInfo.goodTitle
 							// this.shareInfo.path = '/subpackage/goodDetail/goodDetail?goodId=' + that.goodInfo.goodId +
 							// 	'&invitationCode=' + that.invitationCode
@@ -984,6 +1001,20 @@
 						}
 						console.log(res, "ddddddddddd")
 					})
+			},
+			// 获取传承码信息
+			getLegacyCode() {
+				this.$Request.getT('/app/legacy/getCodeByGoodId?goodId=' + this.goodId).then(res => {
+					if (res.code == 0 && res.data) {
+						this.legacyCode = res.data.code || ''
+					}
+				})
+			},
+			// 跳转
+			routerUrlTab(url) {
+				uni.navigateTo({
+					url: url
+				})
 			},
 			// 获取商品留言
 			getGoodsMessageList() {

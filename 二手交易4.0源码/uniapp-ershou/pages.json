@@ -34,7 +34,7 @@
 			"path": "pages/dynamic/dynamic",
 			"style": {
 				"navigationStyle": "custom",
-				"navigationBarTitleText": "动态"
+				"navigationBarTitleText": "趣超市"
 			}
 		}, {
 			"path": "pages/index/webView",
@@ -98,6 +98,42 @@
 			"path": "pages/index/search/index",
 			"style": {
 				"navigationBarTitleText": "搜索"
+			}
+		},
+		{
+			"path": "pages/dynamic/funmarket-detail",
+			"style": {
+				"navigationBarTitleText": "宝藏详情"
+			}
+		},
+		{
+			"path": "pages/dynamic/funmarket-camera",
+			"style": {
+				"navigationBarTitleText": "拍照上传"
+			}
+		},
+		{
+			"path": "pages/dynamic/funmarket-result",
+			"style": {
+				"navigationBarTitleText": "提交结果"
+			}
+		},
+		{
+			"path": "pages/dynamic/funmarket-compare",
+			"style": {
+				"navigationBarTitleText": "比价中心"
+			}
+		},
+		{
+			"path": "pages/dynamic/funmarket-rank",
+			"style": {
+				"navigationBarTitleText": "积分排行榜"
+			}
+		},
+		{
+			"path": "pages/dynamic/funmarket-points",
+			"style": {
+				"navigationBarTitleText": "我的积分"
 			}
 		},
 		{
@@ -521,6 +557,29 @@
 					"navigationBarTitleText": "实名认证"
 				}
 			}]
+		},
+		{
+			"root": "subpackage/legacy/",
+			"pages": [
+				{
+					"path": "storyDetail",
+					"style": {
+						"navigationBarTitleText": "传承故事"
+					}
+				},
+				{
+					"path": "unlock",
+					"style": {
+						"navigationBarTitleText": "输入传承码"
+					}
+				},
+				{
+					"path": "editStory",
+					"style": {
+						"navigationBarTitleText": "编辑故事"
+					}
+				}
+			]
 		}
 	],
 	"globalStyle": {
@@ -538,23 +597,23 @@
 				"pagePath": "pages/index/index"
 			},
 			{
-				"text": "动态",
-				"iconPath": "/static/tabbar/dynamic.png",
-				"selectedIconPath": "/static/tabbar/dynamic_active.png",
-				"pagePath": "pages/dynamic/dynamic"
-			},
-			{
-				"text": "消息",
-				"iconPath": "/static/tabbar/message.png",
-				"selectedIconPath": "/static/tabbar/message_active.png",
-				"pagePath": "pages/message/message"
-			},
-			{
-				"text": "我的",
-				"iconPath": "/static/tabbar/mine.png",
-				"selectedIconPath": "/static/tabbar/mine_active.png",
-				"pagePath": "pages/mine/mine"
-			}
+			"text": "趣超市",
+			"iconPath": "/static/tabbar/dynamic.png",
+			"selectedIconPath": "/static/tabbar/dynamic_active.png",
+			"pagePath": "pages/dynamic/dynamic"
+		},
+		{
+			"text": "消息",
+			"iconPath": "/static/tabbar/message.png",
+			"selectedIconPath": "/static/tabbar/message_active.png",
+			"pagePath": "pages/message/message"
+		},
+		{
+			"text": "我的",
+			"iconPath": "/static/tabbar/mine.png",
+			"selectedIconPath": "/static/tabbar/mine_active.png",
+			"pagePath": "pages/mine/mine"
+		}
 		]
 	},
 	"uniIdRouter": {}

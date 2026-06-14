@@ -199,6 +199,11 @@
 						url: '/pages/mine/invitationUser',
 						isShow: true
 					}, {
+						icon: '/static/icon_mine_wdfx.png',
+						name: '输入传承码',
+						url: '/subpackage/legacy/unlock',
+						isShow: true
+					}, {
 						icon: '../../static/images/my/qb.png',
 						name: '我的余额',
 						url: '/mine/wallet/index',

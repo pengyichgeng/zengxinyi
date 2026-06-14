@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.funmarket.dao.FunMarketSubmissionDao">
+
+    <select id="selectSubmissionList" resultType="com.sqx.modules.funmarket.entity.FunMarketSubmission">
+        select s.*,
+               u.user_name as userName,
+               u.avatar as avatar,
+               t.product_name as treasureName,
+               t.brand_name as brandName,
+               t.product_image as treasureProductImage
+        from fun_market_submission s
+        left join tb_user u on u.user_id = s.user_id
+        left join fun_market_treasure t on t.treasure_id = s.treasure_id
+        where 1=1
+        <if test="treasureId != null">
+            and s.treasure_id = #{treasureId}
+        </if>
+        <if test="userId != null">
+            and s.user_id = #{userId}
+        </if>
+        <if test="verifyStatus != null">
+            and s.verify_status = #{verifyStatus}
+        </if>
+        order by s.create_time desc
+    </select>
+
+    <select id="selectApprovedByTreasureId" resultType="com.sqx.modules.funmarket.entity.FunMarketSubmission">
+        select s.*,
+               u.user_name as userName,
+               u.avatar as avatar,
+               t.product_name as treasureName,
+               t.brand_name as brandName,
+               t.product_image as treasureProductImage
+        from fun_market_submission s
+        left join tb_user u on u.user_id = s.user_id
+        left join fun_market_treasure t on t.treasure_id = s.treasure_id
+        where s.treasure_id = #{treasureId}
+        and s.verify_status = 1
+        order by s.create_time asc
+    </select>
+
+    <select id="selectPriceCompareByBrand" resultType="com.sqx.modules.funmarket.vo.PriceCompareVo$SupermarketPrice">
+        select s.user_id as userId,
+               u.user_name as userName,
+               u.avatar as avatar,
+               s.shop_image as shopName,
+               s.ai_confidence as price,
+               date_format(s.create_time, '%Y-%m-%d %H:%i:%s') as createTime
+        from fun_market_submission s
+        left join tb_user u on u.user_id = s.user_id
+        left join fun_market_treasure t on t.treasure_id = s.treasure_id
+        where t.brand_name = #{brandName}
+        and s.verify_status = 1
+        order by s.create_time desc
+    </select>
+
+</mapper>

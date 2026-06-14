@@ -193,6 +193,36 @@
 					</view>
 				</view>
 			</view>
+			<!-- 传承码 - 物品故事 -->
+			<view class="legacy-section" style="padding: 20rpx 0; border-top: 1rpx solid #e5e5e5; margin-top: 10rpx;">
+				<view class="f28 c333 bold" style="margin-bottom: 16rpx; display: flex; align-items: center;">
+					<u-icon name="edit-pen" color="#27AE60" size="32rpx" style="margin-right: 8rpx;"></u-icon>
+					<text>物品故事</text>
+				</view>
+				<u--textarea
+					v-model="goodInfo.story"
+					placeholder="不超过500字，写下这件物品陪伴你的故事..."
+					:maxlength="500"
+					height="160rpx"
+					count
+					border="surround"
+				/>
+			</view>
+			<!-- 传承码 - 给下一任主人的话 -->
+			<view class="legacy-section" style="padding: 10rpx 0 20rpx 0;">
+				<view class="f28 c333 bold" style="margin-bottom: 16rpx; display: flex; align-items: center;">
+					<u-icon name="chat" color="#27AE60" size="32rpx" style="margin-right: 8rpx;"></u-icon>
+					<text>给下一任主人的话</text>
+				</view>
+				<u--textarea
+					v-model="goodInfo.message"
+					placeholder="不超过200字"
+					:maxlength="200"
+					height="120rpx"
+					count
+					border="surround"
+				/>
+			</view>
 		</view>
 		<view class="" style="height: 120rpx;"></view>
 		<view class="footer">
@@ -338,7 +368,9 @@
 					videoList: [],
 					degreeId: '', //成色id
 					freeMoney: '', //邮费
-					labelId: ''
+					labelId: '',
+					story: '', //物品故事
+					message: '' //给下一任主人的话
 				},
 				flListAdios: [], //分类
 				ppListAdios: [], //品牌
@@ -1094,6 +1126,25 @@
 							title: '发布成功',
 							icon: 'none'
 						})
+						// 如果填写了故事或留言，生成传承码
+						if ((this.goodInfo.story && this.goodInfo.story.trim()) || (this.goodInfo.message && this.goodInfo.message.trim())) {
+							let goodId = res.data && res.data.goodId ? res.data.goodId : res.data
+							this.$Request.postT('/app/legacy/generateCode', {
+								goodId: goodId,
+								story: this.goodInfo.story || '',
+								message: this.goodInfo.message || ''
+							}).then(legacyRes => {
+								if (legacyRes.code == 0) {
+									let code = legacyRes.data && legacyRes.data.code ? legacyRes.data.code : ''
+									uni.showModal({
+										title: '传承码已生成',
+										content: '传承码已生成：' + code + '，请告诉买家此码以传续故事',
+										showCancel: false,
+										confirmText: '知道了'
+									})
+								}
+							})
+						}
 						setTimeout(() => {
 							uni.redirectTo({
 								url: '/subpackage/my_activity/my_exchange?type=2'

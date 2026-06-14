@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.funmarket.dao.FunMarketPointsDao">
+
+    <select id="selectRankList" resultType="com.sqx.modules.funmarket.vo.PointsRankVo">
+        select u.user_id as userId,
+               u.user_name as userName,
+               u.avatar as avatar,
+               p.balance as balance,
+               p.total_earned as totalEarned
+        from fun_market_points p
+        left join tb_user u on u.user_id = p.user_id
+        where p.balance > 0
+        order by p.balance desc, p.update_time asc
+    </select>
+
+</mapper>
