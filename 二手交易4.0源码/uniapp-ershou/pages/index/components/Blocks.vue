@@ -6,15 +6,6 @@
 			<image src="https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/14/f20782be26ba247a1db8a5d17fa04ac5.png" mode=""
 				@click="goPage(1)"></image>
 		</view>
-		<!-- 快捷入口模块 -->
-		<view class="quick-entry">
-			<view class="entry-item" v-for="(item, index) in quickEntries" :key="index" @click="onEntryClick(item)">
-				<view class="entry-icon" :style="{ background: item.bgColor }">
-					<text class="entry-icon-text">{{ item.icon }}</text>
-				</view>
-				<text class="entry-label">{{ item.label }}</text>
-			</view>
-		</view>
 	</view>
 </template>
 
@@ -24,12 +15,6 @@
 			return {
 				isAuthOpen: '是',
 				hshwText:'',
-				quickEntries: [
-					{ label: '转租房', icon: '🏠', bgColor: '#E8F5E9' },
-					{ label: '宠物寄养', icon: '🐾', bgColor: '#E0F2F1' },
-					{ label: '找兼职', icon: '💼', bgColor: '#E8F5E9' },
-					{ label: '租车', icon: '🚗', bgColor: '#E0F2F1' }
-				]
 			}
 		},
 		mounted() {
@@ -45,13 +30,6 @@
 			});
 		},
 		methods: {
-			onEntryClick(item) {
-				uni.showToast({
-					title: '功能即将开放，敬请期待',
-					icon: 'none',
-					duration: 2000
-				});
-			},
 			goPage(type) {
 				if (!uni.getStorageSync('token')) {
 					uni.navigateTo({
@@ -134,43 +112,5 @@
 			width: calc((100%/2) - 8rpx);
 			height: 130rpx;
 		}
-	}
-
-	.quick-entry {
-		width: calc(100% - 30rpx);
-		margin: 16rpx auto 0;
-		display: flex;
-		justify-content: space-around;
-		align-items: center;
-		padding: 20rpx 0;
-		background: #ffffff;
-		border-radius: 16rpx;
-	}
-
-	.entry-item {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		flex: 1;
-	}
-
-	.entry-icon {
-		width: 90rpx;
-		height: 90rpx;
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		margin-bottom: 10rpx;
-	}
-
-	.entry-icon-text {
-		font-size: 40rpx;
-	}
-
-	.entry-label {
-		font-size: 24rpx;
-		color: #333333;
-		font-weight: 500;
 	}
 </style>
