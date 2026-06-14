@@ -80,6 +80,7 @@
 				<el-form-item label="周期" prop="dateRange">
 					<el-date-picker v-model="form.dateRange" type="daterange" range-separator="至"
 						start-placeholder="开始日期" end-placeholder="结束日期" value-format="yyyy-MM-dd HH:mm:ss"
+						:picker-options="datePickerOptions"
 						style="width:100%;">
 					</el-date-picker>
 				</el-form-item>
@@ -158,6 +159,12 @@ export default {
 			rules: {
 				brand: [{ required: true, message: '请选择超市品牌', trigger: 'change' }],
 				goodName: [{ required: true, message: '请输入商品名称', trigger: 'blur' }]
+			},
+			selectDebounce: null,
+			datePickerOptions: {
+				disabledDate(time) {
+					return time.getTime() > Date.now() + 365 * 24 * 60 * 60 * 1000 // 最多选择未来一年
+				}
 			}
 		}
 	},
@@ -188,8 +195,14 @@ export default {
 			})
 		},
 		select() {
-			this.page = 1
-			this.getList()
+			var that = this
+			if (that.selectDebounce) {
+				clearTimeout(that.selectDebounce)
+			}
+			that.selectDebounce = setTimeout(function() {
+				that.page = 1
+				that.getList()
+			}, 300)
 		},
 		reset() {
 			this.searchForm.brand = ''
@@ -236,16 +249,16 @@ export default {
 			this.isEdit = true
 			this.editId = row.treasureId
 			this.form = {
-				brand: row.brand || '',
-				goodName: row.goodName || '',
+				brand: row.brandName || '',
+				goodName: row.productName || '',
 				targetPrice: row.targetPrice || '',
 				dateRange: row.startTime && row.endTime ? [row.startTime, row.endTime] : [],
-				firstCount: row.firstCount || 0,
-				secondCount: row.secondCount || 0,
-				thirdCount: row.thirdCount || 0,
-				firstScore: row.firstScore || 500,
-				secondScore: row.secondScore || 250,
-				thirdScore: row.thirdScore || 100,
+				firstCount: row.firstPrizeCount || 0,
+				secondCount: row.secondPrizeCount || 0,
+				thirdCount: row.thirdPrizeCount || 0,
+				firstScore: row.firstPrizePoints || 500,
+				secondScore: row.secondPrizePoints || 250,
+				thirdScore: row.thirdPrizePoints || 100,
 				description: row.description || ''
 			}
 			this.dialogVisible = true
@@ -254,17 +267,17 @@ export default {
 			this.$refs.form.validate((valid) => {
 				if (!valid) return
 				let params = {
-					brand: this.form.brand,
-					goodName: this.form.goodName,
+					brandName: this.form.brand,
+					productName: this.form.goodName,
 					targetPrice: this.form.targetPrice,
 					startTime: this.form.dateRange && this.form.dateRange.length > 0 ? this.form.dateRange[0] : '',
 					endTime: this.form.dateRange && this.form.dateRange.length > 0 ? this.form.dateRange[1] : '',
-					firstCount: this.form.firstCount,
-					secondCount: this.form.secondCount,
-					thirdCount: this.form.thirdCount,
-					firstScore: this.form.firstScore,
-					secondScore: this.form.secondScore,
-					thirdScore: this.form.thirdScore,
+					firstPrizeCount: parseInt(this.form.firstCount) || 0,
+					secondPrizeCount: parseInt(this.form.secondCount) || 0,
+					thirdPrizeCount: parseInt(this.form.thirdCount) || 0,
+					firstPrizePoints: parseInt(this.form.firstScore) || 0,
+					secondPrizePoints: parseInt(this.form.secondScore) || 0,
+					thirdPrizePoints: parseInt(this.form.thirdScore) || 0,
 					description: this.form.description
 				}
 				if (this.isEdit) {

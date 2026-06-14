@@ -34,14 +34,14 @@
 				tabbarIndex: 0,
 				data: [{
 						text: "首页",
-						iconPath: "/static/tabbar/home.png",
-						selectedIconPath: "/static/tabbar/home_active.png",
+						iconPath: "/static/tabbar-green/home.png",
+						selectedIconPath: "/static/tabbar-green/home_active.png",
 						pagePath: '/pages/index/index'
 					},
 					{
 						text: "趣超市",
-						iconPath: "/static/tabbar/dynamic.png",
-						selectedIconPath: "/static/tabbar/dynamic_active.png",
+						iconPath: "/static/tabbar-green/dynamic.png",
+						selectedIconPath: "/static/tabbar-green/dynamic_active.png",
 						pagePath: '/pages/dynamic/dynamic'
 					},
 					{
@@ -52,14 +52,14 @@
 					},
 					{
 						text: "消息",
-						iconPath: "/static/tabbar/message.png",
-						selectedIconPath: "/static/tabbar/message_active.png",
+						iconPath: "/static/tabbar-green/message.png",
+						selectedIconPath: "/static/tabbar-green/message_active.png",
 						pagePath: '/pages/message/message'
 					},
 					{
 						text: "我的",
-						iconPath: "/static/tabbar/mine.png",
-						selectedIconPath: "/static/tabbar/mine_active.png",
+						iconPath: "/static/tabbar-green/mine.png",
+						selectedIconPath: "/static/tabbar-green/mine_active.png",
 						pagePath: '/pages/mine/mine'
 					},
 				],
@@ -155,7 +155,7 @@
 
 	.item_dian {
 		position: absolute;
-		right: 23%;
+		right: 10rpx;
 		top: 0;
 		z-index: 9;
 		padding: 0rpx 2rpx;

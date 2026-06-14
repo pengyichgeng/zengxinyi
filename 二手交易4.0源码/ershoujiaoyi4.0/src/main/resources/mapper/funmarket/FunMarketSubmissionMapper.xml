@@ -46,8 +46,8 @@
         select s.user_id as userId,
                u.user_name as userName,
                u.avatar as avatar,
-               s.shop_image as shopName,
-               s.ai_confidence as price,
+               t.product_name as shopName,
+               t.target_price as price,
                date_format(s.create_time, '%Y-%m-%d %H:%i:%s') as createTime
         from fun_market_submission s
         left join tb_user u on u.user_id = s.user_id

@@ -4,7 +4,7 @@
 			<!-- 物品信息头部 -->
 			<view class="goods-header flex alic" style="background: #fff; border-radius: 20rpx; padding: 30rpx; margin-bottom: 30rpx;"
 				v-if="storyInfo.goodsInfo">
-				<image :src="storyInfo.goodsInfo.coverImg || '../../static/logo.png'" mode="aspectFill"
+				<image :src="storyInfo.goodsInfo.coverImg || '/static/logo.png'" mode="aspectFill"
 					style="width: 160rpx; height: 160rpx; border-radius: 16rpx; margin-right: 24rpx;" />
 				<view class="flex-c" style="flex: 1;">
 					<text class="f34 bold c333" style="margin-bottom: 12rpx;">{{ storyInfo.goodsInfo.goodTitle || '未知物品' }}</text>

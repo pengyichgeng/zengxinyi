@@ -25,6 +25,9 @@ public class FunMarketPoints implements Serializable {
     @ApiModelProperty("积分余额")
     private Integer balance;
 
+    @ApiModelProperty("版本号（乐观锁）")
+    private Integer version;
+
     @ApiModelProperty("累计获得积分")
     private Integer totalEarned;
 

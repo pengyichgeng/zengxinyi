@@ -20,7 +20,8 @@ public class FunMarketPointsRecord implements Serializable {
     @TableId(value = "record_id", type = IdType.AUTO)
     private Long recordId;
 
-    @ApiModelProperty("用户id")
+    @ApiModelProperty("用户id（建议添加数据库索引）")
+    // 建议执行: CREATE INDEX idx_points_record_userId ON fun_market_points_record(user_id);
     private Long userId;
 
     @ApiModelProperty("来源")
@@ -40,7 +41,7 @@ public class FunMarketPointsRecord implements Serializable {
 
     @ApiModelProperty("创建时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime createTime;
+    private LocalDateTime createTime = LocalDateTime.now();
 
     @ApiModelProperty("用户名")
     @TableField(exist = false)

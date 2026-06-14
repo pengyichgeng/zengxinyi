@@ -22,8 +22,19 @@ import java.util.Map;
 @Service
 public class FunMarketPointsServiceImpl extends ServiceImpl<FunMarketPointsDao, FunMarketPoints> implements IFunMarketPointsService {
 
-    @Autowired
-    private FunMarketPointsRecordDao pointsRecordDao;
+    private static final String POINTS_SOURCE_PREFIX = "宝藏比价-";
+
+    private static String buildPointsSource(String productName, Integer prizeLevel) {
+        String source = POINTS_SOURCE_PREFIX + productName;
+        if (prizeLevel != null) {
+            switch (prizeLevel) {
+                case 1: source += "-一等奖"; break;
+                case 2: source += "-二等奖"; break;
+                case 3: source += "-三等奖"; break;
+            }
+        }
+        return source;
+    }
 
     @Override
     public Result getMyPoints(Long userId) {
@@ -72,7 +83,7 @@ public class FunMarketPointsServiceImpl extends ServiceImpl<FunMarketPointsDao, 
         int pageSize = (limit != null && limit > 0 && limit <= 50) ? limit : 50;
         Page<PointsRankVo> pages = new Page<>(page != null ? page : 1, pageSize);
 
-        IPage<PointsRankVo> rankPage = baseMapper.selectRankList(pages);
+        IPage<PointsRankVo> rankPage = baseMapper.selectRankList(pages, type);
         List<PointsRankVo> rankList = rankPage.getRecords();
         if (rankList != null) {
             for (int i = 0; i < rankList.size(); i++) {

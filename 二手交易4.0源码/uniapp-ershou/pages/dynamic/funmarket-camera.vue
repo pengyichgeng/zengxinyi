@@ -53,8 +53,14 @@
 			</view>
 
 			<!-- 压缩提示 -->
-			<view class="compress_tip flex jc alic" v-if="uploading || uploadDone">
-				<text class="f24 c999">正在压缩图片请稍后...</text>
+			<view class="compress_tip flex jc alic" v-if="uploading">
+				<text class="f24 c999">正在处理图片，请稍候...</text>
+			</view>
+			<view class="compress_tip flex jc alic" v-else-if="uploadDone">
+				<text class="f24 c999" style="color:#27AE60;">图片上传完成 ✓</text>
+			</view>
+			<view class="compress_tip flex jc alic" v-else-if="compressDone && !uploading && !uploadDone">
+				<text class="f24 c999">图片压缩完成，点击提交上传</text>
 			</view>
 
 			<!-- 上传进度条 -->
@@ -189,34 +195,40 @@
 
 				// 依次上传每张照片
 				for (let task of uploadTasks) {
-					await new Promise((resolve, reject) => {
-						uni.uploadFile({
-							url: configdata.APIHOSTA + '/alioss/upload',
-							filePath: task.path,
-							name: 'file',
-							header: {
-								'token': uni.getStorageSync('token')
-							},
-							success: function(res) {
-								let data = JSON.parse(res.data)
-								if (data.code == 0) {
-									submitData[task.key] = data.data || data.url || data
-									completed++
-									that.progress = Math.floor((completed / total) * 90)
-								} else {
+					try {
+						await new Promise((resolve, reject) => {
+							uni.uploadFile({
+								url: configdata.APIHOSTA + '/alioss/upload',
+								filePath: task.path,
+								name: 'file',
+								header: {
+									'token': uni.getStorageSync('token')
+								},
+								success: function(res) {
+									let data = JSON.parse(res.data)
+									if (data.code == 0) {
+										submitData[task.key] = data.data || data.url || data
+										completed++
+										that.progress = Math.floor((completed / total) * 90)
+										resolve()
+									} else {
+										uni.showToast({ title: '上传失败', icon: 'none' })
+										that.uploading = false
+										reject(new Error('上传失败'))
+									}
+								},
+								fail: function(err) {
 									uni.showToast({ title: '上传失败', icon: 'none' })
 									that.uploading = false
-									reject()
+									reject(err)
 								}
-								resolve()
-							},
-							fail: function(err) {
-								uni.showToast({ title: '上传失败', icon: 'none' })
-								that.uploading = false
-								reject()
-							}
+							})
 						})
-					})
+					} catch (e) {
+						console.error('照片上传异常', e)
+						that.uploading = false
+						return
+					}
 				}
 
 				that.progress = 90

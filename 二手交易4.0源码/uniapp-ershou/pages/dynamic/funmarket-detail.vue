@@ -96,6 +96,9 @@
 			},
 			formatTime(time) {
 				if (!time) return ''
+				if (typeof time !== 'string') {
+					time = String(time)
+				}
 				let d = new Date(time.replace(/-/g, '/'))
 				let y = d.getFullYear()
 				let m = (d.getMonth() + 1).toString().padStart(2, '0')

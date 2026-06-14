@@ -7,12 +7,14 @@ import com.sqx.modules.funmarket.service.IFunMarketTreasureService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
+import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/funMarket/")
 @Api(value = "趣超市-管理端", tags = {"趣超市-管理端"})
+@RequiresRoles("admin")
 public class AdminFunMarketController {
 
     @Autowired
@@ -24,8 +26,11 @@ public class AdminFunMarketController {
     @GetMapping("getTreasureList")
     @ApiOperation("宝藏管理列表")
     public Result getTreasureList(@ApiParam(value = "页码") Integer page,
-                                   @ApiParam(value = "条数") Integer limit,
+                                   @ApiParam(value = "条数") @ApiParam(value = "最大100条") Integer limit,
                                    @ApiParam(value = "状态 1进行中 2已结束") Integer status) {
+        if (limit != null && limit > 100) limit = 100;
+        if (page == null || page < 1) page = 1;
+        if (limit == null || limit < 1) limit = 10;
         return treasureService.getTreasureList(page, limit, status);
     }
 
@@ -51,6 +56,9 @@ public class AdminFunMarketController {
                                      @ApiParam(value = "宝藏id") Long treasureId,
                                      @ApiParam(value = "用户id") Long userId,
                                      @ApiParam(value = "审核状态 0待审核 1通过 2未通过 3存疑") Integer verifyStatus) {
+        if (limit != null && limit > 100) limit = 100;
+        if (page == null || page < 1) page = 1;
+        if (limit == null || limit < 1) limit = 10;
         return submissionService.getSubmissionList(page, limit, treasureId, userId, verifyStatus);
     }
 
@@ -58,6 +66,9 @@ public class AdminFunMarketController {
     @ApiOperation("待审核队列")
     public Result getPendingQueue(@ApiParam(value = "页码") Integer page,
                                    @ApiParam(value = "条数") Integer limit) {
+        if (limit != null && limit > 100) limit = 100;
+        if (page == null || page < 1) page = 1;
+        if (limit == null || limit < 1) limit = 10;
         return submissionService.getPendingQueue(page, limit);
     }
 

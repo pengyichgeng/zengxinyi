@@ -5,15 +5,28 @@
 <mapper namespace="com.sqx.modules.funmarket.dao.FunMarketPointsDao">
 
     <select id="selectRankList" resultType="com.sqx.modules.funmarket.vo.PointsRankVo">
-        select u.user_id as userId,
-               u.user_name as userName,
-               u.avatar as avatar,
-               p.balance as balance,
-               p.total_earned as totalEarned
-        from fun_market_points p
-        left join tb_user u on u.user_id = p.user_id
-        where p.balance > 0
-        order by p.balance desc, p.update_time asc
+        select
+            u.user_id as userId,
+            u.user_name as userName,
+            u.avatar as avatar,
+            COALESCE(period.points, 0) as balance,
+            p.total_earned as totalEarned
+        from tb_user u
+        inner join (
+            select user_id, SUM(points_change) as points
+            from fun_market_points_record
+            where 1=1
+            <if test="type == 'week'">
+                and create_time >= DATE_SUB(NOW(), INTERVAL 7 DAY)
+            </if>
+            <if test="type == 'month'">
+                and create_time >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+            </if>
+            group by user_id
+        ) period on period.user_id = u.user_id
+        left join fun_market_points p on p.user_id = u.user_id
+        where COALESCE(period.points, 0) > 0
+        order by period.points desc, p.update_time asc
     </select>
 
 </mapper>

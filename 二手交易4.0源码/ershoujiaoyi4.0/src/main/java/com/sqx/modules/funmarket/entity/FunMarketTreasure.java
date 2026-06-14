@@ -62,6 +62,8 @@ public class FunMarketTreasure implements Serializable {
     private LocalDateTime endTime;
 
     @ApiModelProperty("状态 1进行中 2已结束")
+    public static final Integer STATUS_ACTIVE = 1;
+    public static final Integer STATUS_FINISHED = 2;
     private Integer status;
 
     @ApiModelProperty("描述")

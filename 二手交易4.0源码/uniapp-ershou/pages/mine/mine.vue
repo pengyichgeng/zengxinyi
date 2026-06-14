@@ -6,7 +6,7 @@
 			<u-cell :border="false">
 				<view slot="icon" class="mr14" style="width: 80rpx;height: 80rpx;"
 					@click="routerUrlTab('/pages/mine/userinfo')">
-					<u-image width="80rpx" height="80rpx" shape="circle" :src="userInfo.avatar || '../../static/logo.png'"
+					<u-image width="80rpx" height="80rpx" shape="circle" :src="userInfo.avatar || '/static/logo.png'"
 						mode="scaleToFill" />
 				</view>
 				<view slot="title" class="info_title flex alic f36 c000 bold">
@@ -204,12 +204,12 @@
 						url: '/subpackage/legacy/unlock',
 						isShow: true
 					}, {
-						icon: '../../static/images/my/qb.png',
+						icon: '/static/images/my/qb.png',
 						name: '我的余额',
 						url: '/mine/wallet/index',
 						isShow: true
 					}, {
-						icon: '../../static/icon_mine_kfzx.png',
+						icon: '/static/icon_mine_kfzx.png',
 						name: '客服中心',
 						isShow: true,
 						url: '/mine/kefu/kefu'
@@ -232,12 +232,12 @@
 						url: '/mine/team/team',
 						isShow: true
 					}, {
-						icon: '../../static/images/my/ts.png',
+						icon: '/static/images/my/ts.png',
 						name: '我的投诉',
 						url: '/mine/mytousu/index',
 						isShow: true
 					}, {
-						icon: '../../static/images/msg/hmd.png',
+						icon: '/static/images/msg/hmd.png',
 						name: '我的黑名单',
 						url: '/mine/blacklist/index',
 						isShow: true
@@ -254,7 +254,7 @@
 						url: '/mine/feedback/index',
 						isShow: true
 					}, {
-						icon: '../../static/images/my/aqzx.png',
+						icon: '/static/images/my/aqzx.png',
 						name: '安全中心',
 						url: '/mine/setting/anquan',
 						isShow: true
@@ -482,6 +482,11 @@
 				} else {
 					this.noLogin()
 				}
+			},
+			navigate(url) {
+				uni.navigateTo({
+					url: url
+				})
 			},
 			callPhone() {
 				let that = this;

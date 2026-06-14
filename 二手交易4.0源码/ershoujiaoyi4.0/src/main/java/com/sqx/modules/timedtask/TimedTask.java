@@ -9,6 +9,10 @@ import com.sqx.modules.app.entity.UserMoneyDetails;
 import com.sqx.modules.app.service.UserMoneyDetailsService;
 import com.sqx.modules.app.service.UserService;
 import com.sqx.modules.common.service.CommonInfoService;
+import com.sqx.modules.funmarket.dao.FunMarketSubmissionDao;
+import com.sqx.modules.funmarket.dao.FunMarketTreasureDao;
+import com.sqx.modules.funmarket.entity.FunMarketTreasure;
+import com.sqx.modules.funmarket.service.IFunMarketSubmissionService;
 import com.sqx.modules.goods.dao.GoodsDao;
 import com.sqx.modules.goods.entity.Goods;
 import com.sqx.modules.message.dao.MessageInfoDao;
@@ -54,6 +58,12 @@ public class TimedTask {
     private GoodsDao baseMapper;
     @Autowired
     private UserMoneyDetailsService userMoneyDetailsService;
+    @Autowired
+    private FunMarketTreasureDao funMarketTreasureDao;
+    @Autowired
+    private FunMarketSubmissionDao funMarketSubmissionDao;
+    @Autowired
+    private IFunMarketSubmissionService funMarketSubmissionService;
 
     /**
      * 待支付取消订单
@@ -232,6 +242,59 @@ public class TimedTask {
                 good.setTopEndTime(new Date());
                 baseMapper.updateById(good);
             }
+        }
+    }
+
+    /**
+     * 趣超市游戏周期自动刷新（每分钟执行一次）
+     * - 到达 startTime 的宝藏自动激活（status=1）
+     * - 到达 endTime 的宝藏自动结束（status=2），并自动判定奖项
+     */
+    @Scheduled(cron = "0 * * * * ?", zone = "Asia/Shanghai")
+    public void refreshFunMarketCycle() {
+        LocalDateTime now = LocalDateTime.now();
+        log.info("【趣超市周期刷新】开始执行，当前时间={}", now);
+
+        try {
+            // 1. 自动激活到期的宝藏
+            List<FunMarketTreasure> pendingList = funMarketTreasureDao.selectList(
+                    new QueryWrapper<FunMarketTreasure>()
+                            .eq("status", 2)
+                            .isNotNull("start_time")
+                            .le("start_time", now)
+                            .last("FOR UPDATE"));
+            for (FunMarketTreasure treasure : pendingList) {
+                treasure.setStatus(1);
+                treasure.setUpdateTime(now);
+                funMarketTreasureDao.updateById(treasure);
+                log.info("宝藏已自动激活 treasureId={}, productName={}", treasure.getTreasureId(), treasure.getProductName());
+            }
+
+            // 2. 自动结束到期的宝藏，并判定奖项
+            List<FunMarketTreasure> endingList = funMarketTreasureDao.selectList(
+                    new QueryWrapper<FunMarketTreasure>()
+                            .eq("status", 1)
+                            .isNotNull("end_time")
+                            .le("end_time", now)
+                            .last("FOR UPDATE"));
+            for (FunMarketTreasure treasure : endingList) {
+                treasure.setStatus(2);
+                treasure.setUpdateTime(now);
+                funMarketTreasureDao.updateById(treasure);
+                log.info("宝藏已自动结束 treasureId={}, productName={}", treasure.getTreasureId(), treasure.getProductName());
+                // 自动判定奖项
+                try {
+                    funMarketSubmissionService.determinePrize(treasure.getTreasureId());
+                    log.info("宝藏奖项已自动判定 treasureId={}", treasure.getTreasureId());
+                } catch (Exception e) {
+                    log.error("宝藏奖项判定异常 treasureId={}", treasure.getTreasureId(), e);
+                }
+            }
+
+            log.info("【趣超市周期刷新】执行完毕，激活{}个，结束{}个",
+                    pendingList.size(), endingList.size());
+        } catch (Exception e) {
+            log.error("【趣超市周期刷新】执行异常", e);
         }
     }
 

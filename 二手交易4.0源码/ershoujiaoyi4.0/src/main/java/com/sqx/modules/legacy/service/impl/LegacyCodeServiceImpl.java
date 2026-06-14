@@ -19,6 +19,7 @@ import com.sqx.modules.legacy.vo.LegacyChainVo;
 import com.sqx.modules.legacy.vo.LegacyCodeVo;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.DigestUtils;
@@ -56,7 +57,20 @@ public class LegacyCodeServiceImpl extends ServiceImpl<LegacyCodeDao, LegacyCode
             return Result.error("该商品已生成过传承码");
         }
 
-        String code = generateShortCode(userId, goodId);
+        // 生成唯一码，如果冲突则重试（最多3次）
+        String code = null;
+        for (int retry = 0; retry < 3; retry++) {
+            code = generateShortCode(userId, goodId);
+            LegacyCode conflict = baseMapper.selectOne(new QueryWrapper<LegacyCode>().eq("code", code));
+            if (conflict == null) {
+                break;
+            }
+            code = null;
+        }
+        if (code == null) {
+            // 极端冲突情况，用UUID直接生成更长但更唯一的码
+            code = UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
+        }
 
         LegacyCode legacyCode = new LegacyCode();
         legacyCode.setGoodId(goodId);
@@ -66,7 +80,14 @@ public class LegacyCodeServiceImpl extends ServiceImpl<LegacyCodeDao, LegacyCode
         legacyCode.setMessage(message);
         legacyCode.setCreateTime(LocalDateTime.now());
         legacyCode.setUpdateTime(LocalDateTime.now());
-        baseMapper.insert(legacyCode);
+        try {
+            baseMapper.insert(legacyCode);
+        } catch (DuplicateKeyException e) {
+            // 唯一索引冲突时的最终兜底
+            code = UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
+            legacyCode.setCode(code);
+            baseMapper.insert(legacyCode);
+        }
 
         UserEntity user = userService.selectUserById(userId);
         String nickname = user != null ? user.getUserName() : "匿名用户";
@@ -151,6 +172,12 @@ public class LegacyCodeServiceImpl extends ServiceImpl<LegacyCodeDao, LegacyCode
             return Result.error("传承码不存在");
         }
 
+        // 全局限流：同一用户10分钟内最多尝试10次（不限code）
+        Result globalLockCheck = isGloballyLocked(userId);
+        if ((int) globalLockCheck.get("code") != 0) {
+            return globalLockCheck;
+        }
+
         Result lockCheck = isLocked(userId, code);
         if ((int) lockCheck.get("code") != 0) {
             return lockCheck;
@@ -203,6 +230,22 @@ public class LegacyCodeServiceImpl extends ServiceImpl<LegacyCodeDao, LegacyCode
             return Result.error("操作过于频繁，请在" + remainingMinutes + "分钟后重试");
         }
 
+        return Result.success().put("locked", false);
+    }
+
+    /**
+     * 全局限流：同一用户所有code合计10分钟内最多10次尝试
+     */
+    private Result isGloballyLocked(Long userId) {
+        LocalDateTime tenMinutesAgo = LocalDateTime.now().minusMinutes(10);
+        Long totalAttempts = legacyUnlockRecordDao.selectCount(new QueryWrapper<LegacyUnlockRecord>()
+                .eq("user_id", userId)
+                .ge("unlock_time", tenMinutesAgo));
+
+        totalAttempts = totalAttempts != null ? totalAttempts : 0L;
+        if (totalAttempts >= 10) {
+            return Result.error("操作过于频繁，请稍后再试");
+        }
         return Result.success().put("locked", false);
     }
 

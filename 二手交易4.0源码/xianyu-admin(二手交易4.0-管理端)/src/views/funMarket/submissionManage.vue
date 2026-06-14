@@ -30,7 +30,7 @@
 					</el-tag>
 				</template>
 			</el-table-column>
-			<el-table-column prop="verifyStatus" label="审核状态" width="100">
+			<el-table-column prop="verifyStatus" label="审核状态" min-width="100">
 				<template slot-scope="scope">
 					<el-tag :type="verifyTagType(scope.row.verifyStatus)" size="small">
 						{{ verifyStatusText(scope.row.verifyStatus) }}
@@ -42,12 +42,12 @@
 					<span>{{ scope.row.confidence ? (scope.row.confidence * 100).toFixed(0) + '%' : '-' }}</span>
 				</template>
 			</el-table-column>
-			<el-table-column label="图片预览" width="120">
+			<el-table-column label="图片预览" min-width="120">
 				<template slot-scope="scope">
 					<el-button size="mini" type="text" @click="openDetail(scope.row)">查看详情</el-button>
 				</template>
 			</el-table-column>
-			<el-table-column label="操作" width="160" fixed="right">
+			<el-table-column label="操作" min-width="160" fixed="right">
 				<template slot-scope="scope">
 					<el-button size="mini" type="success" 
 						v-if="scope.row.verifyStatus == 0 || scope.row.verifyStatus == 3"
@@ -157,7 +157,8 @@ export default {
 			detailVisible: false,
 			detailData: null,
 			auditStatus: 1,
-			auditRemark: ''
+			auditRemark: '',
+			selectDebounce: null
 		}
 	},
 	created() {
@@ -187,8 +188,14 @@ export default {
 			})
 		},
 		select() {
-			this.page = 1
-			this.getList()
+			var that = this
+			if (that.selectDebounce) {
+				clearTimeout(that.selectDebounce)
+			}
+			that.selectDebounce = setTimeout(function() {
+				that.page = 1
+				that.getList()
+			}, 300)
 		},
 		reset() {
 			this.searchForm.treasureName = ''
@@ -233,13 +240,13 @@ export default {
 			this.detailData = row
 			this.auditStatus = 1
 			this.auditRemark = ''
-			// 处理图片列表
+			// 处理图片列表（字段名映射到后端 entity）
 			if (row && !row.imageList) {
 				row.imageList = []
-				if (row.shopImg) row.imageList.push(row.shopImg)
-				if (row.productImg) row.imageList.push(row.productImg)
-				if (row.priceImg) row.imageList.push(row.priceImg)
-				if (row.receiptImg) row.imageList.push(row.receiptImg)
+				if (row.shopImage) row.imageList.push(row.shopImage)
+				if (row.productImage) row.imageList.push(row.productImage)
+				if (row.priceImage) row.imageList.push(row.priceImage)
+				if (row.receiptImage) row.imageList.push(row.receiptImage)
 			}
 			this.detailVisible = true
 		},
@@ -254,25 +261,37 @@ export default {
 				return
 			}
 			var that = this
-			that.$http({
-				url: that.$http.adornUrl('funMarket/adminVerify'),
-				method: 'post',
-				data: that.$http.adornData({
-					'submissionId': that.detailData.submissionId,
-					'verifyStatus': that.auditStatus,
-					'adminRemark': that.auditRemark
-				})
-			}).then(({ data }) => {
-				if (data.code == 0) {
-					that.$message({
-						message: '审核成功',
-						type: 'success'
+			var statusText = { 1: '通过', 2: '不通过', 3: '存疑' }
+			that.$confirm('确定将该提交审核结果为「' + (statusText[that.auditStatus] || '未知') + '」吗？', '提示', {
+				confirmButtonText: '确定',
+				cancelButtonText: '取消',
+				type: 'warning'
+			}).then(() => {
+				that.$http({
+					url: that.$http.adornUrl('funMarket/adminVerify'),
+					method: 'post',
+					data: that.$http.adornData({
+						'submissionId': that.detailData.submissionId,
+						'verifyStatus': that.auditStatus,
+						'adminRemark': that.auditRemark
 					})
-					that.detailVisible = false
-					that.getList()
-				} else {
-					that.$message.error(data.msg)
-				}
+				}).then(({ data }) => {
+					if (data.code == 0) {
+						that.$message({
+							message: '审核成功',
+							type: 'success'
+						})
+						that.detailVisible = false
+						that.getList()
+					} else {
+						that.$message.error(data.msg)
+					}
+				})
+			}).catch(() => {
+				that.$message({
+					type: 'info',
+					message: '已取消'
+				})
 			})
 		}
 	}

@@ -6,7 +6,7 @@
 // const ROOTPATH4 = "http://192.168.0.129:8081"; //分享
 
 const ROOTPATHA = "https://xianyu.xianmaxiong.com/sqx_fast";
-const ROOTPATH = "https://xianyu.xianmaxiong.com/sqx_fast	";
+const ROOTPATH = "https://xianyu.xianmaxiong.com/sqx_fast";
 const ROOTPATH1 = "https://xianyu.xianmaxiong.com/sqx_fast";
 const ROOTPATH2 = "wss://xianyu.xianmaxiong.com/wss/chatSocket/"; //联系客服
 const ROOTPATH3 = "wss://xianyu.xianmaxiong.com/wss/chatSocket/"; //聊天

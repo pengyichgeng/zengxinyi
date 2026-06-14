@@ -469,7 +469,10 @@
 			}
 			console.log(option, "option")
 			// #ifndef MP-WEIXIN
-			this.shareContent = config.SHAREPATH + this.$route.fullPath + '&invitationCode=' + uni.getStorageSync(
+			const pages = getCurrentPages()
+			const currentPage = pages[pages.length - 1]
+			const route = '/' + currentPage.route
+			this.shareContent = config.SHAREPATH + route + '?goodId=' + this.goodId + '&invitationCode=' + uni.getStorageSync(
 				'invitation')
 			// #endif
 
@@ -964,7 +967,7 @@
 				this.$Request.getT('/app/goods/getGoodsById', data).then(
 					res => {
 						uni.hideLoading()
-						if (res.code == 0) {
+						if (res.code == 0 && res.data && res.data.data) {
 							this.goodInfo = res.data.data
 							let videoUrl = res.data.data.videos ? res.data.data.videos : ''
 							let trendsImage = res.data.data.descImg ? res.data.data.descImg : ''
@@ -994,13 +997,16 @@
 
 							this.shareInfo.imageUrl = that.goodInfo.coverImg
 						} else {
+							this.goodInfo = {}
 							uni.showToast({
-								title: res.msg,
+								title: res.msg || '商品信息加载失败',
 								icon: 'none'
 							})
 						}
 						console.log(res, "ddddddddddd")
-					})
+					}).catch(() => {
+					this.goodInfo = {}
+				})
 			},
 			// 获取传承码信息
 			getLegacyCode() {

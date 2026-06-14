@@ -27,14 +27,18 @@ public class AppLegacyCodeController {
     }
 
     @ApiOperation("通过商品获取传承码")
+    @Login
     @GetMapping("getCodeByGoodId")
-    public Result getCodeByGoodId(@RequestParam Long goodId) {
+    public Result getCodeByGoodId(@RequestAttribute Long userId,
+                                  @RequestParam Long goodId) {
         return legacyCodeService.getCodeByGoodId(goodId);
     }
 
     @ApiOperation("通过传承码查看故事")
+    @Login
     @GetMapping("checkCode")
-    public Result checkCode(@RequestParam String code) {
+    public Result checkCode(@RequestAttribute Long userId,
+                            @RequestParam String code) {
         return legacyCodeService.getCodeByCode(code);
     }
 

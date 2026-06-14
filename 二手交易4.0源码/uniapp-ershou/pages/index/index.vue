@@ -124,7 +124,7 @@
 							<!-- Tabbar 导航 -->
 							<tabbar index="0" :messageCount="AllchatCount"></tabbar>
 							<!-- 粘贴获取的商品信息弹窗 -->
-							<u-popup :show="goodsShow" mode="center" :round="15">
+							<u-popup :show="goodsShow" mode="center" :round="15" :maskCloseable="true" @close="close">
 								<view style="padding: 30rpx;position: relative;">
 									<view class="" style="text-align: center;">
 										<view class="" style="color: #666666;font-size: 28rpx;text-align: center;padding-bottom: 20rpx;">
@@ -169,6 +169,20 @@
 		mixins: [hideTabbar],
 		data() {
 			return {
+				// 服务器原图 → 本地青绿版映射
+				greenIconMap: {
+					'https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/04/a9552ca81b40ce5acaa586531faedfda.png': '/static/theme-green/category_shouji.png',
+					'https://tcxx.xianmaxiong.com/file/uploadPath/2024/10/23/0a8dde6274cb9dffd600e27afd95406d.png': '/static/theme-green/category_fushi.png',
+					'https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/04/e23a63957e194404d0ebd1a50f49fb67.png': '/static/theme-green/category_shenghuo.png',
+					'https://tcxx.xianmaxiong.com/file/uploadPath/2024/10/23/5706823a5b2e68abc5e6f27d33f0c9df.png': '/static/theme-green/category_chongwu.png',
+					'https://tcxx.xianmaxiong.com/file/uploadPath/2024/10/23/5532ae4ba78f8e7c034f0631cd4c4763.png': '/static/theme-green/category_xiuxian.png',
+					'https://tcxx.xianmaxiong.com/file/uploadPath/2024/10/23/359d405fe35b44d7bba40fc0bb634e75.png': '/static/theme-green/category_canyin.png',
+					'https://tcxx.xianmaxiong.com/file/uploadPath/2024/10/23/b111d785c4e2b1f91ac98ea3d111e68d.png': '/static/theme-green/category_meizhuang.png',
+					'https://tcxx.xianmaxiong.com/file/uploadPath/2024/10/23/410eccca82983af15a61e968d96f8a6c.png': '/static/theme-green/category_zufang.png',
+					'https://tcxx.xianmaxiong.com/file/uploadPath/2024/10/23/d8521ae98fc1d5dbaf12a06f093f6995.png': '/static/theme-green/category_quanbu.png',
+					'https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/14/30d590230ba670758a5fb568a90bcfe0.png': '/static/theme-green/banner_blocks_1.png',
+					'https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/14/f20782be26ba247a1db8a5d17fa04ac5.png': '/static/theme-green/banner_blocks_2.png',
+				},
 				// inactiveStyle: {
 				// 	color: '#675912',
 				// 	transform: 'scale(1)'
@@ -473,20 +487,26 @@
 				this.$Request.getT('/app/goods/getGoodsById', data).then(
 					res => {
 						uni.hideLoading()
-						if (res.code == 0) {
+						if (res.code == 0 && res.data && res.data.data) {
 							this.goodsInfo = res.data.data
+						} else {
+							// 数据异常时关闭弹窗并提示
+							this.goodsShow = false
+							this.goodsInfo = {}
+							uni.showToast({
+								title: res.msg || '商品信息加载失败',
+								icon: 'none'
+							})
 						}
-					})
+					}).catch(() => {
+					this.goodsShow = false
+					this.goodsInfo = {}
+				})
 			},
 			close() {
 				this.goodsShow = false
-				uni.setClipboardData({
-					data: '', // 设置为空字符串以清除剪切板内容
-					showToast: false,
-					success: function() {
-						console.log('剪切板已清除');
-					}
-				});
+				this.goodsInfo = {}
+				// 只关闭弹窗，不再清除剪切板，避免触发额外的监听事件
 			},
 			// 分享给朋友
 			setShareAppMessage(shareInfo) {
@@ -618,7 +638,14 @@
 				this.$Request.getT('/app/banner/selectBannerList?classify=2&type=1').then(res => {
 					uni.hideLoading()
 					if (res.code == 0) {
-						this.categoryList = res.data
+						// 替换为本地青绿色图标
+						this.categoryList = (res.data || []).map(item => {
+							let localIcon = this.greenIconMap[item.imageUrl]
+							if (localIcon) {
+								item.imageUrl = localIcon
+							}
+							return item
+						})
 					} else {
 						uni.showToast({
 							title: res.msg,
@@ -631,10 +658,19 @@
 				this.$Request.getT('/app/banner/selectBannerList?classify=1').then(res => {
 					uni.hideLoading()
 					if (res.code == 0) {
-						res.data.map(item => {
-							this.bannerList.push(item.imageUrl)
+						// 使用本地 theme-green 轮播图，按序号映射
+						const localBannerMap = [
+							'/static/theme-green/banner_carousel_1.png',
+							'/static/theme-green/banner_carousel_2.png',
+							'/static/theme-green/banner_carousel_3.png',
+							'/static/theme-green/banner_carousel_4.png',
+							'/static/theme-green/banner_carousel_5.png',
+						]
+						this.bannerList = (res.data || []).map((item, index) => {
+							// 优先使用本地图片，如果本地图片不存在则使用服务器原图
+							return index < localBannerMap.length ? localBannerMap[index] : item
+								.imageUrl
 						})
-						// this.bannerList = res.data
 						console.log(this.bannerList, 'this.bannerList')
 					} else {
 						uni.showToast({

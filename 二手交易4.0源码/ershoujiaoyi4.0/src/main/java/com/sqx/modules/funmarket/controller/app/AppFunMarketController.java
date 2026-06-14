@@ -30,6 +30,9 @@ public class AppFunMarketController {
     @ApiOperation("宝藏列表（当前进行中）")
     public Result getTreasureList(@ApiParam(value = "页码") Integer page,
                                   @ApiParam(value = "条数") Integer limit) {
+        if (limit != null && limit > 50) limit = 50;
+        if (page == null || page < 1) page = 1;
+        if (limit == null || limit < 1) limit = 10;
         return treasureService.getActiveTreasureList(page, limit);
     }
 
@@ -53,6 +56,9 @@ public class AppFunMarketController {
     public Result getMySubmissions(@ApiParam(value = "用户id") @RequestAttribute("userId") Long userId,
                                     @ApiParam(value = "页码") Integer page,
                                     @ApiParam(value = "条数") Integer limit) {
+        if (limit != null && limit > 50) limit = 50;
+        if (page == null || page < 1) page = 1;
+        if (limit == null || limit < 1) limit = 10;
         return submissionService.getMySubmissions(page, limit, userId);
     }
 
@@ -61,15 +67,22 @@ public class AppFunMarketController {
     public Result getPriceCompare(@ApiParam(value = "品牌名称") String brandName,
                                    @ApiParam(value = "页码") Integer page,
                                    @ApiParam(value = "条数") Integer limit) {
+        if (limit != null && limit > 50) limit = 50;
+        if (page == null || page < 1) page = 1;
+        if (limit == null || limit < 1) limit = 10;
         return submissionService.getPriceCompare(brandName, page, limit);
     }
 
+    @Login
     @GetMapping("getPointsRank")
     @ApiOperation("积分排行榜")
     public Result getPointsRank(@ApiParam(value = "类型 week/month/all") String type,
                                  @ApiParam(value = "页码") Integer page,
                                  @ApiParam(value = "条数") Integer limit,
-                                 @ApiParam(value = "当前用户id") Long currentUserId) {
+                                 @RequestAttribute(value = "userId", required = false) Long currentUserId) {
+        if (limit != null && limit > 50) limit = 50;
+        if (page == null || page < 1) page = 1;
+        if (limit == null || limit < 1) limit = 10;
         return pointsService.getRankList(page, limit, type, currentUserId);
     }
 

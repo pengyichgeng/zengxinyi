@@ -307,6 +307,7 @@
 	import icons from './importIcon'
 	import wInput from '@/components/watch-login/watch-input.vue' //input
 	import configdata from "@/common/config.js"
+	import cache from '@/common/cache'
 	export default {
 		components: {
 			wInput
@@ -315,6 +316,7 @@
 			return {
 				gzText: '',
 				showGz: false,
+				descriptionTimer: null,
 				checkboxValue1: [],
 				smhsdate: '', //上门回收时间
 				checkboxValue2: '',
@@ -847,7 +849,10 @@
 			descriptionText(e) {
 				console.log(e, "2222222222")
 				if (e.detail.value) {
-					this.typeByName()
+					if (this.descriptionTimer) clearTimeout(this.descriptionTimer)
+					this.descriptionTimer = setTimeout(() => {
+						this.typeByName()
+					}, 300)
 				}
 			},
 			//获取闲置商品规格
@@ -1067,7 +1072,7 @@
 					})
 					return
 				}
-				if (this.goodInfo.delivery === '邮寄') {
+				if (this.goodInfo.delivery == 0) {
 					if (this.goodInfo.freeMoney && parseFloat(this.goodInfo.freeMoney) > 0) {
 						console.log(this.goodInfo.freeMoney)
 					} else {

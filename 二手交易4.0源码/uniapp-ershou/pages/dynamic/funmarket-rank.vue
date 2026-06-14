@@ -68,7 +68,7 @@
 			</view>
 
 			<!-- 自己的排名（不在top50时底部显示） -->
-			<view class="my_rank flex alic sb" v-if="myRank && myRank > 0 && myRankList && myRankList.length === 0">
+			<view class="my_rank flex alic sb" v-if="myRank && myRank > 0 && (!myRankList || myRankList.length === 0)">
 				<text class="f26 c666">您当前排名</text>
 				<text class="f32 bold" style="color: #27AE60;">第{{ myRank }}名</text>
 			</view>

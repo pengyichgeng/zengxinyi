@@ -1,9 +1,9 @@
 <template>
 	<view>
 		<view class="blocks flex sb">
-			<image src="https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/14/30d590230ba670758a5fb568a90bcfe0.png" mode=""
+			<image src="/static/theme-green/banner_blocks_1.png" mode=""
 				@click="goPage(0)"></image>
-			<image src="https://xianyu.xianmaxiong.com/file/uploadPath/2024/11/14/f20782be26ba247a1db8a5d17fa04ac5.png" mode=""
+			<image src="/static/theme-green/banner_blocks_2.png" mode=""
 				@click="goPage(1)"></image>
 		</view>
 	</view>

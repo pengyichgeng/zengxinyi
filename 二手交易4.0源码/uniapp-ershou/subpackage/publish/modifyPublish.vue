@@ -229,7 +229,7 @@
 			<view>
 				<view class="" style="font-size: 32rpx;font-weight: bold;text-align: center;padding: 30rpx 0;">
 					更多{{allGgPopupType==1?'品牌':'型号'}}</view>
-				<u-search style="width: 100%;" :placeholder="'请输入宝贝的'+allGgPopupType==1?'品牌':'型号'" :focus="false"
+				<u-search style="width: 100%;" :placeholder="'请输入宝贝的' + (allGgPopupType == 1 ? '品牌' : '型号')" :focus="false"
 					v-model="searchPopup" :show-action="true" :animation="true" shape="square" bg-color="#F7F7F7" color="#1A1A1A"
 					action-text="搜索" @search="searchGgPopup"></u-search>
 				<view class="" style="height: 800rpx;">
@@ -297,12 +297,14 @@
 	import icons from './importIcon'
 	import wInput from '@/components/watch-login/watch-input.vue' //input
 	import configdata from "@/common/config.js"
+	import cache from '@/common/cache'
 	export default {
 		components: {
 			wInput
 		},
 		data() {
 			return {
+				descriptionTimer: null,
 				checkboxValue1: [],
 				smhsdate: '', //上门回收时间
 				checkboxValue2: '',
@@ -985,7 +987,6 @@
 								let a = JSON.parse(res1.data);
 
 								that.goodInfo.videos.push(a.data.url)
-								console.log(length, "lengthlength")
 								console.log(that.goodInfo.videoList.length, "dddddddddddd")
 								console.log(that.goodInfo.contentImage.length, "that.goodInfo.contentImage")
 							},
@@ -1022,7 +1023,10 @@
 			descriptionText(e) {
 				console.log(e, "2222222222")
 				if (e.detail.value) {
-					this.typeByName()
+					if (this.descriptionTimer) clearTimeout(this.descriptionTimer)
+					this.descriptionTimer = setTimeout(() => {
+						this.typeByName()
+					}, 300)
 				}
 			},
 			// 分类选择

@@ -65,6 +65,11 @@ public class AliFileUploadController {
     @ApiOperation("文件上传")
     @ResponseBody
     public Result upload(@ApiParam("上传的文件") @RequestParam("file") MultipartFile file) {
+        // 文件大小硬限校验：单文件不超过 1MB
+        long maxSize = 1048576; // 1MB = 1024*1024
+        if (file.getSize() > maxSize) {
+            return Result.error(-100, "文件大小不能超过1MB");
+        }
         String value = commonRepository.findOne(234).getValue();
         if ("1".equals(value)) {
             // 创建OSSClient实例。

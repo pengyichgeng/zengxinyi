@@ -13,5 +13,5 @@ import java.util.List;
 @Mapper
 public interface FunMarketPointsDao extends BaseMapper<FunMarketPoints> {
 
-    IPage<PointsRankVo> selectRankList(@Param("pages") Page<PointsRankVo> pages);
+    IPage<PointsRankVo> selectRankList(@Param("pages") Page<PointsRankVo> pages, @Param("type") String type);
 }

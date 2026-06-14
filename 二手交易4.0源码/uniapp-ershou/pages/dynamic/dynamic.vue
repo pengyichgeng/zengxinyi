@@ -380,7 +380,7 @@
 		transform: translate(-50%, -50%);
 		border-radius: 12rpx;
 		z-index: 2;
-		filter: blur(6rpx);
+		filter: blur(0);
 	}
 
 	.treasure_deadline {

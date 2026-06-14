@@ -9,20 +9,20 @@ import com.sqx.modules.funmarket.dao.FunMarketSubmissionDao;
 import com.sqx.modules.funmarket.dao.FunMarketTreasureDao;
 import com.sqx.modules.funmarket.entity.FunMarketSubmission;
 import com.sqx.modules.funmarket.entity.FunMarketTreasure;
+import com.sqx.modules.funmarket.service.IAiVerificationService;
 import com.sqx.modules.funmarket.service.IFunMarketPointsService;
 import com.sqx.modules.funmarket.service.IFunMarketSubmissionService;
 import com.sqx.modules.funmarket.vo.PriceCompareVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 @Service
+@Transactional(rollbackFor = Exception.class)
 public class FunMarketSubmissionServiceImpl extends ServiceImpl<FunMarketSubmissionDao, FunMarketSubmission> implements IFunMarketSubmissionService {
 
     @Autowired
@@ -30,6 +30,9 @@ public class FunMarketSubmissionServiceImpl extends ServiceImpl<FunMarketSubmiss
 
     @Autowired
     private IFunMarketPointsService pointsService;
+
+    @Autowired
+    private IAiVerificationService aiVerificationService;
 
     @Override
     public Result submitTreasure(Long userId, FunMarketSubmission submission) {
@@ -75,26 +78,26 @@ public class FunMarketSubmissionServiceImpl extends ServiceImpl<FunMarketSubmiss
             return Result.error("提交记录不存在");
         }
 
-        Random random = new Random();
-        BigDecimal confidence = BigDecimal.valueOf(random.nextDouble()).setScale(2, RoundingMode.HALF_UP);
-        submission.setAiConfidence(confidence);
+        // 调用真实AI验证服务（替代原有的 Random 模拟）
+        IAiVerificationService.AiVerifyResult result = aiVerificationService.verifySubmission(submission);
+        submission.setAiConfidence(result.getConfidence());
         submission.setUpdateTime(LocalDateTime.now());
 
-        if (confidence.compareTo(BigDecimal.valueOf(0.8)) >= 0) {
+        if (result.getStatus() == 1) {
             submission.setVerifyStatus(1);
-            submission.setAiResult("{\"result\":\"pass\"}");
-            submission.setAiReason("AI识别通过，置信度高");
+            submission.setAiResult(result.getResultJson());
+            submission.setAiReason(result.getReason());
             baseMapper.updateById(submission);
             determinePrize(submission.getTreasureId());
-        } else if (confidence.compareTo(BigDecimal.valueOf(0.5)) >= 0) {
+        } else if (result.getStatus() == 0) {
             submission.setVerifyStatus(0);
-            submission.setAiResult("{\"result\":\"pending\"}");
-            submission.setAiReason("AI识别存疑，需人工审核");
+            submission.setAiResult(result.getResultJson());
+            submission.setAiReason(result.getReason());
             baseMapper.updateById(submission);
         } else {
             submission.setVerifyStatus(2);
-            submission.setAiResult("{\"result\":\"reject\"}");
-            submission.setAiReason("AI识别未通过，置信度低");
+            submission.setAiResult(result.getResultJson());
+            submission.setAiReason(result.getReason());
             baseMapper.updateById(submission);
         }
 
@@ -138,7 +141,7 @@ public class FunMarketSubmissionServiceImpl extends ServiceImpl<FunMarketSubmiss
     }
 
     @Override
-    public Result determinePrize(Long treasureId) {
+    public synchronized Result determinePrize(Long treasureId) {
         FunMarketTreasure treasure = treasureDao.selectById(treasureId);
         if (treasure == null) {
             return Result.error("宝藏不存在");
@@ -161,7 +164,7 @@ public class FunMarketSubmissionServiceImpl extends ServiceImpl<FunMarketSubmiss
             FunMarketSubmission sub = approvedList.get(i);
             Integer prizeLevel = null;
             Integer points = 0;
-            String source = "宝藏比价-" + treasure.getProductName();
+            String source = FunMarketPointsServiceImpl.POINTS_SOURCE_PREFIX + treasure.getProductName();
 
             if (i < firstCount) {
                 prizeLevel = 1;
