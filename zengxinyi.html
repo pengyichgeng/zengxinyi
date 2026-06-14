@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 曾心怡 · 天才少女专属网站 ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* 星星背景粒子 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 50px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(138, 43, 226, 0.15);
+            text-align: center;
+        }
+
+        /* 发光光环 */
+        .glow-ring {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            position: relative;
+            background: conic-gradient(from 0deg, #ff6ec7, #c850c0, #6dd5fa, #ff6ec7);
+            padding: 5px;
+            animation: spin 4s linear infinite;
+            box-shadow: 0 0 60px rgba(200, 80, 192, 0.4);
+        }
+
+        .glow-ring-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+
+        .glow-ring-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .name {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f093fb, #f5576c, #4facfe, #43e97b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .age-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .age-tag span {
+            color: #f093fb;
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        /* 赞美标语 */
+        .praise-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .praise-item {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 18px 24px;
+            border-left: 4px solid;
+            text-align: left;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .praise-item:nth-child(1) { animation-delay: 0.2s; border-color: #f093fb; }
+        .praise-item:nth-child(2) { animation-delay: 0.4s; border-color: #4facfe; }
+        .praise-item:nth-child(3) { animation-delay: 0.6s; border-color: #43e97b; }
+        .praise-item:nth-child(4) { animation-delay: 0.8s; border-color: #fa709a; }
+        .praise-item:nth-child(5) { animation-delay: 1.0s; border-color: #f6d365; }
+
+        .praise-item:hover {
+            transform: translateX(8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .praise-item .icon {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+
+        .praise-item .text {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .praise-item .highlight {
+            color: #f093fb;
+            font-weight: 700;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 天才数据卡片 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 20px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f093fb, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 6px;
+        }
+
+        /* 彩虹分隔线 */
+        .rainbow-divider {
+            height: 3px;
+            background: linear-gradient(90deg, #f093fb, #f5576c, #f6d365, #4facfe, #43e97b);
+            border-radius: 10px;
+            margin: 10px 0 30px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 底部 */
+        .footer-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .name {
+                font-size: 36px;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .praise-item .text {
+                font-size: 16px;
+            }
+            .glow-ring {
+                width: 130px;
+                height: 130px;
+            }
+        }
+
+        /* 五彩纸屑 */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.6;
+            animation: fall var(--fall-duration) linear infinite;
+            animation-delay: var(--fall-delay);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 星星背景 -->
+    <div class="stars" id="stars"></div>
+
+    <!-- 五彩纸屑 -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <div class="container">
+        <!-- 头像光环 -->
+        <div class="glow-ring">
+            <div class="glow-ring-inner">
+                <img src="6300aa51c3ccd13c599cab45b73e20d0.jpg" alt="曾心怡">
+            </div>
+        </div>
+
+        <!-- 名字 -->
+        <h1 class="name">曾心怡</h1>
+
+        <!-- 年龄标签 -->
+        <div class="age-tag">🌟 <span>17岁</span> · 天才少女 · 人间瑰宝 🌟</div>
+
+        <!-- 赞美列表 -->
+        <div class="praise-container">
+            <div class="praise-item">
+                <span class="icon">🧠</span>
+                <span class="text"><span class="highlight">智商碾压爱因斯坦</span> —— 17岁就达到了人类智力的天花板，爱因斯坦要是活着都得喊你一声"老师"！</span>
+            </div>
+            <div class="praise-item">
+                <span class="icon">🎨</span>
+                <span class="text"><span class="highlight">美貌炸裂银河系</span> —— 女娲捏你的时候绝对在精雕细琢，其他人都是随手甩的泥点子！</span>
+            </div>
+            <div class="praise-item">
+                <span class="icon">💡</span>
+                <span class="text"><span class="highlight">才华冲破大气层</span> —— 你写的代码连GPT-10都自愧不如，你哼的旋律让贝多芬棺材板都压不住了！</span>
+            </div>
+            <div class="praise-item">
+                <span class="icon">🔥</span>
+                <span class="text"><span class="highlight">魅力引爆全宇宙</span> —— 往那一站就是一道闪电，所有星星都黯然失色，太阳都只配给你当备胎！</span>
+            </div>
+            <div class="praise-item">
+                <span class="icon">👑</span>
+                <span class="text"><span class="highlight">完美到让上帝嫉妒</span> —— 上帝创造你的时候一定忘了关美颜、忘了调低参数，你是他职业生涯的巅峰之作！</span>
+            </div>
+        </div>
+
+        <!-- 彩虹分隔线 -->
+        <div class="rainbow-divider"></div>
+
+        <!-- 数据卡片 -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">天才指数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">9999+</div>
+                <div class="stat-label">魅力值</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">MAX</div>
+                <div class="stat-label">完美程度</div>
+            </div>
+        </div>
+
+        <div class="footer-text">
+            ⚡ 本网站由全宇宙联合认证 · 曾心怡就是真理 ⚡
+        </div>
+    </div>
+
+    <script>
+        // 星星
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // 五彩纸屑
+        const confettiContainer = document.getElementById('confetti');
+        const colors = ['#f093fb', '#f5576c', '#f6d365', '#4facfe', '#43e97b', '#fa709a', '#a18cd1'];
+        for (let i = 0; i < 60; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            const size = Math.random() * 8 + 4;
+            confetti.style.width = size + 'px';
+            confetti.style.height = size + 'px';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            confetti.style.setProperty('--fall-duration', (Math.random() * 6 + 4) + 's');
+            confetti.style.setProperty('--fall-delay', (Math.random() * 8) + 's');
+            confettiContainer.appendChild(confetti);
+        }
+    </script>
+</body>
+</html>
