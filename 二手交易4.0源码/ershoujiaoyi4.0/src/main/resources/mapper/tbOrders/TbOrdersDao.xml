@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.tbOrders.dao.TbOrdersDao">
+
+    <resultMap id="BaseResultMap" type="com.sqx.modules.tbOrders.entity.TbOrders">
+            <id property="orderId" column="order_id" jdbcType="INTEGER"/>
+            <result property="orderNumber" column="order_number" jdbcType="VARCHAR"/>
+            <result property="buyerId" column="buyer_id" jdbcType="INTEGER"/>
+            <result property="sellerId" column="seller_id" jdbcType="INTEGER"/>
+            <result property="couponId" column="coupon_id" jdbcType="INTEGER"/>
+            <result property="buyNum" column="buy_num" jdbcType="INTEGER"/>
+            <result property="goodId" column="good_id" jdbcType="INTEGER"/>
+            <result property="totalPrice" column="total_price" jdbcType="DECIMAL"/>
+            <result property="isPay" column="is_pay" jdbcType="INTEGER"/>
+            <result property="payWay" column="pay_way" jdbcType="INTEGER"/>
+            <result property="status" column="status" jdbcType="INTEGER"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="payTime" column="pay_time" jdbcType="TIMESTAMP"/>
+            <result property="sendTime" column="send_time" jdbcType="TIMESTAMP"/>
+            <result property="dealTime" column="deal_time" jdbcType="TIMESTAMP"/>
+            <result property="retrieveType" column="retrieve_type" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        order_id,order_number,buyer_id,
+        seller_id,coupon_id,buy_num,
+        good_id,total_price,is_pay,
+        pay_way,status,create_time,
+        pay_time,send_time,deal_time,
+        retrieve_type
+    </sql>
+    <update id="updateRiderBalance">
+        update tb_user
+        set balance = balance+#{balance}
+        where user_id = #{userId}
+    </update>
+    <select id="getAppTbOrdersList" resultType="com.sqx.modules.tbOrders.entity.TbOrders">
+        select
+        o.*,
+        u.user_name as buyerName,
+        s.user_name as sellerName,
+        u.phone as phone,
+        s.avatar as avatar,
+        l.label as label,
+        t.type_name as typeName,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        g.good_name as goodName,g.label_id as labelId,
+        g.type_id as typeId,g.good_title as goodTitle,
+        g.cover_img as titleImg,g.lng as lng,g.lat as lat,
+        g.province as province,g.city as city,g.district as district,
+        g.address as address,g.good_price as goodPrice,
+        g.is_enable as isEnable,g.auth_time as authTime,g.auth_remark as authRemark,
+        g.stock as stock,g.out_stock as outStock,
+        g.browse_count as browseCount,g.is_free_mail as isFreeMail,
+        g.desc_img as descImg,g.is_recommend as isRecommend,
+        g.sku_id as skuId,g.brand_id as brandId,g.good_status as goodStatus,
+        g.degree_id as degreeId,g.sku_value as skuValue,g.free_money as freeMoney,
+        g.delivery as delivery,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount
+        from tb_orders o
+        left join tb_user u on o.buyer_id = u.user_id
+        left join tb_user s on o.seller_id = s.user_id
+        left join goods g on o.good_id = g.good_id
+        left join goods_type t on g.type_id = t.type_id
+        left join label_type l on g.label_id = l.label_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        <where>
+            <if test="tbOrders.buyerId != null and tbOrders.buyerId != ''">
+                and o.buyer_id = #{tbOrders.buyerId}
+            </if>
+<!--            <if test="tbOrders.userId != null and tbOrders.userId != ''">-->
+<!--                and o.seller_id = #{tbOrders.userId}-->
+<!--            </if>-->
+            <if test="tbOrders.orderNumber!=null and tbOrders.orderNumber != ''">
+                and (o.order_number like concat('%',#{tbOrders.orderNumber},'%') or g.good_title like concat('%',#{tbOrders.orderNumber},'%'))
+            </if>
+            <if test="tbOrders.status!=null">
+                and o.`status` = #{tbOrders.status}
+            </if>
+        </where>
+        order by o.create_time desc
+    </select>
+    <select id="getRecycleAppTbOrdersList" resultType="com.sqx.modules.tbOrders.entity.TbOrders">
+        select
+        o.*,
+        u.user_name as buyerName,
+        s.user_name as sellerName,
+        u.phone as phone,
+        u.avatar as avatar,
+        l.label as label,
+        t.type_name as typeName,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        g.good_name as goodName,g.label_id as labelId,
+        g.type_id as typeId,g.good_title as goodTitle,
+        g.cover_img as titleImg,g.lng as lng,g.lat as lat,
+        g.province as province,g.city as city,g.district as district,
+        g.address as address,g.good_price as goodPrice,
+        g.is_enable as isEnable,g.auth_time as authTime,g.auth_remark as authRemark,
+        g.stock as stock,g.out_stock as outStock,
+        g.browse_count as browseCount,g.is_free_mail as isFreeMail,
+        g.desc_img as descImg,g.is_recommend as isRecommend,
+        g.sku_id as skuId,g.brand_id as brandId,g.good_status as goodStatus,
+        g.degree_id as degreeId,g.sku_value as skuValue,g.free_money as freeMoney,
+        g.delivery as delivery,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 1) as needCount
+        from tb_orders o
+        left join tb_user u on o.buyer_id = u.user_id
+        left join tb_user s on o.seller_id = s.user_id
+        left join goods g on o.good_id = g.good_id
+        left join goods_type t on g.type_id = t.type_id
+        left join label_type l on g.label_id = l.label_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        <where>
+            and o.retrieve_type = 0
+            <if test="tbOrders.buyerId != null and tbOrders.buyerId != ''">
+                and o.buyer_id = #{tbOrders.buyerId}
+            </if>
+            <!--            <if test="tbOrders.userId != null and tbOrders.userId != ''">-->
+            <!--                and o.seller_id = #{tbOrders.userId}-->
+            <!--            </if>-->
+            <if test="tbOrders.orderNumber!=null and tbOrders.orderNumber != ''">
+                and (o.order_number like concat('%',#{tbOrders.orderNumber},'%') or g.good_title like
+                concat('%',#{tbOrders.orderNumber},'%'))
+            </if>
+            <if test="tbOrders.status!=null">
+                and o.`status` = #{tbOrders.status}
+            </if>
+        </where>
+        order by o.create_time desc
+    </select>
+    <select id="getAppOrdersDetail" resultType="com.sqx.modules.tbOrders.entity.TbOrders">
+        select o.*,
+               u.user_name as userName,
+               u.avatar as avatar,
+               u.phone as phone,
+               l.label as label,
+               t.type_name as typeName,
+               b.brand_name as brandName,
+               d.degree_name as degreeName,
+               g.good_name as goodName,g.label_id as labelId,
+               g.type_id as typeId,g.good_title as goodTitle,
+               g.cover_img as titleImg,g.lng as lng,g.lat as lat,
+               g.province as province,g.city as city,g.district as district,
+               g.address as address,g.good_price as goodPrice,
+               g.is_enable as isEnable,g.auth_time as authTime,g.auth_remark as authRemark,
+               g.stock as stock,g.out_stock as outStock,
+               g.browse_count as browseCount,g.is_free_mail as isFreeMail,
+               g.desc_img as descImg,g.is_recommend as isRecommend,
+               g.sku_id as skuId,g.brand_id as brandId,g.good_status as goodStatus,
+               g.degree_id as degreeId,g.sku_value as skuValue,g.free_money as freeMoney,
+               g.delivery as delivery,
+               (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 1) as needCount
+        from tb_orders o
+                 left join tb_user u on o.buyer_id = u.user_id
+                 left join goods g on o.good_id = g.good_id
+                 left join goods_type t on g.type_id = t.type_id
+                 left join label_type l on g.label_id = l.label_id
+                 left join brand b on b.id = g.brand_id
+                 left join goods_degree d on d.id = g.degree_id
+        where(o.buyer_id = #{userId} OR o.seller_id = #{userId})
+          and o.order_id = #{orderId}
+    </select>
+    <select id="getTbOrdersList" resultType="com.sqx.modules.tbOrders.entity.vo.TbOrdersVO">
+        select o.*,
+        u.user_id as userId,
+        u.user_name as userName,
+        u.phone as phone,
+        u.avatar as avatar,
+        l.label as label,
+        t.type_name as typeName,
+        g.good_name as goodName,
+        g.good_title as goodTitle,
+        b.brand_name as brandName,
+        s.user_id as sellerId,
+        s.user_name as sellerName,
+        s.phone as sellerPhone,
+        CONCAT(
+        ad.province, '',
+        ad.city, '',
+        ad.district, '',
+        ad.address_detail
+        ) AS addressDetail
+        from tb_orders o
+        left join tb_user u on o.buyer_id = u.user_id
+        left join tb_user s on o.seller_id = s.user_id
+        left join goods g on o.good_id = g.good_id
+        left join goods_type t on g.type_id = t.type_id
+        left join label_type l on g.label_id = l.label_id
+        left join brand b on b.id = g.brand_id
+        left join address ad on ad.address_id = o.address_id
+        <where>
+            and o.retrieve_type = 1
+            <if test="tbOrdersVO.status!=null">
+                and o.status = #{tbOrdersVO.status}
+            </if>
+            <if test="tbOrdersVO.sellerName!=null and tbOrdersVO.sellerName!=''">
+                and s.user_name like concat('%',#{tbOrdersVO.sellerName},'%')
+            </if>
+            <if test="tbOrdersVO.sellerPhone!=null and tbOrdersVO.sellerPhone!=''">
+                and s.phone like concat('%',#{tbOrdersVO.sellerPhone},'%')
+            </if>
+            <if test="tbOrdersVO.userName!=null and tbOrdersVO.userName!=''">
+                and u.user_name like concat('%',#{tbOrdersVO.userName},'%')
+            </if>
+            <if test="tbOrdersVO.phone!=null and tbOrdersVO.phone!=''">
+                and u.phone like concat('%',#{tbOrdersVO.phone},'%')
+            </if>
+            <if test="tbOrdersVO.orderNumber!=null and tbOrdersVO.orderNumber!=''">
+                and o.order_number like concat('%',#{tbOrdersVO.orderNumber},'%')
+            </if>
+            <if test="tbOrdersVO.trackingNumber!=null and tbOrdersVO.trackingNumber!=''">
+                and o.tracking_number like concat('%',#{tbOrdersVO.trackingNumber},'%')
+            </if>
+            <if test="tbOrdersVO.payWay!=null">
+                and o.pay_way = #{tbOrdersVO.payWay}
+            </if>
+            <if test="startTime!=null and endTime!=null">
+                and date_format(o.create_time,'%Y-%m-%d') between #{startTime} and #{endTime}
+            </if>
+            <if test="startTime!=null and startTime!=''">
+                and date_format(o.create_time,'%Y-%m-%d') &gt;= #{startTime}
+            </if>
+            <if test="endTime!=null and endTime !=''">
+                and date_format(o.create_time,'%Y-%m-%d') &lt;= #{endTime}
+            </if>
+        </where>
+        group by o.order_id
+        order by o.create_time desc
+    </select>
+    <select id="selectByUserId" resultType="com.sqx.modules.tbOrders.entity.TbOrders">
+        select * from tb_orders
+        where buyer_id = #{userId}
+        and task_id = #{taskId}
+        and status in (1,2,3,4)
+        and DATE(create_time) = CURDATE()
+    </select>
+    <select id="selectBySellerId" resultType="com.sqx.modules.tbOrders.entity.TbOrders">
+        select * from tb_orders
+        where seller_id = #{userId}
+        and status in (1,2,3,4)
+        and DATE(create_time) = CURDATE()
+    </select>
+    <select id="getAppTbOrdersBySellerList" resultType="com.sqx.modules.tbOrders.entity.TbOrders">
+        select DISTINCT
+        o.order_id,o.order_number,o.buyer_id,
+        o.seller_id,o.coupon_id,o.coupon_money,
+        o.buy_num,o.good_id,o.order_money,
+        o.total_price,o.is_pay,o.pay_way,
+        o.status,o.create_time,o.pay_time,
+        o.send_time,o.deal_time,o.retrieve_type,
+        o.cancel_time,o.task_id,o.is_evaluate,
+        o.data_json,o.recovery_id,o.delivery_status,
+        o.address_id,o.delivery_time,o.recycled_img,o.recycled_status,
+
+        u.user_name as userName,
+        u.user_name as buyerName,
+        s.user_name as sellerName,
+        u.phone as phone,
+        s.avatar as avatar,
+        l.label as label,
+        t.type_name as typeName,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        g.good_name as goodName,g.label_id as labelId,
+        g.type_id as typeId,g.good_title as goodTitle,
+        g.cover_img as titleImg,g.lng as lng,g.lat as lat,
+        g.province as province,g.city as city,g.district as district,
+        g.address as address,g.good_price as goodPrice,
+        g.is_enable as isEnable,g.auth_time as authTime,g.auth_remark as authRemark,
+        g.stock as stock,g.out_stock as outStock,
+        g.browse_count as browseCount,g.is_free_mail as isFreeMail,
+        g.desc_img as descImg,g.is_recommend as isRecommend,
+        g.sku_id as skuId,g.brand_id as brandId,g.good_status as goodStatus,
+        g.degree_id as degreeId,g.sku_value as skuValue,g.free_money as freeMoney,
+        g.delivery as delivery,
+        b.img as brandImg,
+        r.name as recoveryName,
+        (select count(*) from sc_follow sc where sc.classify=2 and sc.by_id=g.good_id) as needCount
+        from tb_orders o
+        left join tb_user u on o.buyer_id = u.user_id
+        left join tb_user s on o.seller_id = s.user_id
+        left join goods g on o.good_id = g.good_id
+        left join goods_type t on g.type_id = t.type_id
+        left join label_type l on g.label_id = l.label_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join goods_recovery r on r.id = g.recovery_id
+        <where>
+            <!--            <if test="tbOrders.userId != null and tbOrders.userId != ''">-->
+            <!--                and o.buyer_id = #{tbOrders.userId}-->
+            <!--            </if>-->
+                and o.`status` != 0
+            <if test="tbOrders.sellerId != null and tbOrders.sellerId != ''">
+                and o.seller_id = #{tbOrders.sellerId}
+            </if>
+            <if test="tbOrders.retrieveType==null">
+                and o.retrieve_type = 1
+            </if>
+            <if test="tbOrders.status!=null">
+                and o.`status` = #{tbOrders.status}
+            </if>
+            <if test="tbOrders.retrieveType!=null">
+                and o.retrieve_type = #{tbOrders.retrieveType}
+            </if>
+            <if test="tbOrders.orderNumber!=null and tbOrders.orderNumber != ''">
+                and (o.order_number like concat('%',#{tbOrders.orderNumber},'%') or g.good_title like concat('%',#{tbOrders.orderNumber},'%'))
+            </if>
+        </where>
+        order by o.create_time desc
+    </select>
+    <select id="getTbOrdersListByTurnover" resultType="com.sqx.modules.tbOrders.entity.TbOrders">
+        select se1.* from tb_orders to1
+        left join sys_evaluate se1 on to1.order_number = se1.indent_number
+        where to1.is_evaluate = 1 and to1.retrieve_type = 0
+    </select>
+    <select id="getTbOrdersListByType" resultType="com.sqx.modules.tbOrders.entity.vo.TbOrdersVO">
+        select o.*,
+        s.user_name as userName,
+        s.phone as phone,
+        u.avatar as avatar,
+        l.label as label,
+        t.type_name as typeName,
+        g.good_name as goodName,
+        g.good_title as goodTitle,
+        b.brand_name as brandName,
+        u.user_id as buyerId,
+        u.user_name as buyerName,
+        u.phone as buyerPhone,
+        CONCAT(
+        ad.province, '',
+        ad.city, '',
+        ad.district, '',
+        ad.address_detail
+        ) AS addressDetail
+        from tb_orders o
+        left join tb_user u on o.buyer_id = u.user_id
+        left join tb_user s on o.seller_id = s.user_id
+        left join goods g on o.good_id = g.good_id
+        left join goods_type t on g.type_id = t.type_id
+        left join label_type l on g.label_id = l.label_id
+        left join brand b on b.label_id = t.label_id
+        left join goods_recovery gr on gr.id = g.recovery_id
+        left join address ad on ad.address_id = o.address_id
+        <where>
+            and o.retrieve_type = 0
+            <if test="tbOrdersVO.status!=null">
+                and o.status = #{tbOrdersVO.status}
+            </if>
+            <if test="tbOrdersVO.buyerId!=null">
+                and o.buyer_id = #{tbOrdersVO.buyerId}
+            </if>
+            <if test="tbOrdersVO.sellerId!=null">
+                and o.seller_id = #{tbOrdersVO.sellerId}
+            </if>
+            <if test="tbOrdersVO.status!=null">
+                and o.status = #{tbOrdersVO.status}
+            </if>
+            <if test="tbOrdersVO.userName!=null and tbOrdersVO.userName!=''">
+                and (u.user_name like concat('%',#{tbOrdersVO.userName},'%') or s.user_name like
+                concat('%',#{tbOrdersVO.userName},'%'))
+            </if>
+            <if test="tbOrdersVO.phone!=null and tbOrdersVO.phone!=''">
+                and (u.phone like concat('%',#{tbOrdersVO.phone},'%') or s.phone like
+                concat('%',#{tbOrdersVO.phone},'%') or ad.user_phone like concat('%',#{tbOrdersVO.phone},'%'))
+            </if>
+            <if test="tbOrdersVO.orderNumber!=null and tbOrdersVO.orderNumber!=''">
+                and o.order_number like concat('%',#{tbOrdersVO.orderNumber},'%')
+            </if>
+            <if test="tbOrdersVO.recoveryName !=null and tbOrdersVO.recoveryName!=''">
+                and gr.name like concat('%',#{tbOrdersVO.recoveryName},'%')
+            </if>
+            <if test="tbOrdersVO.trackingNumber !=null and tbOrdersVO.trackingNumber!=''">
+                and o.tracking_number like concat('%',#{tbOrdersVO.trackingNumber},'%')
+            </if>
+            <if test="tbOrdersVO.deliveryStatus !=null and tbOrdersVO.deliveryStatus!=''">
+                and o.delivery_status  = #{tbOrdersVO.deliveryStatus}
+            </if>
+            <if test="tbOrdersVO.payWay!=null">
+                and o.pay_way = #{tbOrdersVO.payWay}
+            </if>
+            <if test="tbOrdersVO.recycledStatus!=null">
+                and o.recycled_status = #{tbOrdersVO.recycledStatus}
+            </if>
+            <if test="startTime!=null and endTime!=null">
+                and date_format(o.create_time,'%Y-%m-%d') between #{startTime} and #{endTime}
+            </if>
+            <if test="startTime!=null and startTime!=''">
+                and date_format(o.create_time,'%Y-%m-%d') &gt;= #{startTime}
+            </if>
+            <if test="endTime!=null and endTime !=''">
+                and date_format(o.create_time,'%Y-%m-%d') &lt;= #{endTime}
+            </if>
+        </where>
+        order by o.create_time desc
+    </select>
+    <select id="selectOrdersCountStatisticsByYear" resultType="java.lang.Integer">
+        select count(*) from tb_orders
+        where 1=1
+        <if test="status!=null and status==1">
+            and status in (1,2,3,4)
+        </if>
+        <if test="status!=null and status==2">
+            and status = 7
+        </if>
+        <if test="status!=null and status==3">
+            and status in (1,2,3,4,7)
+        </if>
+        <if test="flag!=null and flag==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{time},'%Y-%m-%d')
+        </if>
+        <if test="flag!=null and flag==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{time},'%Y-%m')
+        </if>
+        <if test="flag!=null and flag==3">
+            and date_format(create_time,'%Y')=date_format(#{time},'%Y')
+        </if>
+    </select>
+    <select id="queryOrdinaryCount" resultType="java.lang.Integer">
+        select count(*) from tb_orders where 1=1 and retrieve_type = 1
+        and status in (1,2,3,4)
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="queryRetrieveCount" resultType="java.lang.Integer">
+        select count(*) from tb_orders where 1=1
+        <!--and status = 7 --> and retrieve_type = 0
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="queryRetrieveMoney" resultType="java.math.BigDecimal">
+        select ifnull(sum(total_price),0.00) from tb_orders where 1=1
+        and status = 7 and retrieve_type = 0
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="selectObligationCount" resultType="java.lang.Integer">
+        select count(*) from tb_orders where 1=1
+        and status = 0 and retrieve_type = 1
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="selectPaidCount" resultType="java.lang.Integer">
+        select count(*) from tb_orders where 1=1 and retrieve_type = 1
+        and status in (2,3,4)
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+       </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="selectCompletedCount" resultType="java.lang.Integer">
+        select count(*) from tb_orders where 1=1 and retrieve_type = 1
+        and status = 4
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="queryPlatformMoney" resultType="java.math.BigDecimal">
+        select ifnull(sum(platform_income),0.00) from tb_orders where 1=1 and retrieve_type = 1
+        and status in (1,2,3,4)
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="queryFirstMoney" resultType="java.math.BigDecimal">
+        select ifnull(sum(first_commission),0.00) from tb_orders where 1=1 and retrieve_type = 1
+        and status in (1,2,3,4)
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="querySecondMoney" resultType="java.math.BigDecimal">
+        select ifnull(sum(second_commission),0.00) from tb_orders where 1=1 and retrieve_type = 1
+        and status in (1,2,3,4)
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="queryRetrieveDaihuishou" resultType="java.math.BigDecimal">
+        select count(*) from tb_orders where 1=1
+        and status = 6 and retrieve_type = 0
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="queryRetrieveYiwancheng" resultType="java.math.BigDecimal">
+        select count(*) from tb_orders where 1=1
+        and status = 7 and retrieve_type = 0
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="queryRetrieveDaishouhuo" resultType="java.math.BigDecimal">
+        select count(*) from tb_orders where 1=1
+        and status = 8 and retrieve_type = 0
+        <if test="type!=null and type==1">
+            and date_format(create_time,'%Y-%m-%d')=date_format(#{date},'%Y-%m-%d')
+        </if>
+        <if test="type!=null and type==2">
+            and date_format(create_time,'%Y-%m')=date_format(#{date},'%Y-%m')
+        </if>
+        <if test="type!=null and type==3">
+            and date_format(create_time,'%Y')=date_format(#{date},'%Y')
+        </if>
+    </select>
+    <select id="countByRecycleUserId" resultType="java.lang.Integer">
+        select count(*) from tb_orders where 1=1 and retrieve_type = 0
+        and status = 8
+        and buyer_id = #{userId}
+    </select>
+</mapper>

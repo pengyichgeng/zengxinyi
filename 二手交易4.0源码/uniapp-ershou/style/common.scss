@@ -1,0 +1,177 @@
+// $default-back: #F5F7FF;
+ // #FFE60F: #FFE60F;
+$price-color: #FF1B1B;
+
+.container {
+	min-height: 100vh;
+	background: #F5F7FF;
+}
+
+.flex {
+	display: flex;
+}
+
+.flex-c {
+	display: flex;
+	flex-direction: column;
+}
+
+.jc {
+	justify-content: center;
+}
+
+.sb {
+	justify-content: space-between;
+}
+
+.se {
+	justify-content: space-evenly;
+}
+
+.sa {
+	justify-content: space-around;
+}
+
+.jce {
+	justify-content: flex-end;
+}
+
+.alic {
+	align-items: center;
+}
+
+.alie {
+	align-items: flex-end;
+}
+
+.alib {
+	align-items: baseline;
+}
+
+.alis {
+	align-items: flex-start;
+}
+
+.f {
+	color: #fff;
+}
+
+.bf {
+	background: #fff;
+}
+
+.ft {
+	color:  #FFE60F;
+}
+
+.bt {
+	background:  #FFE60F;
+}
+
+/*
+ * 字体类
+ * start
+*/
+@for $i from 1 through 70 {
+
+	// @if $i%2 ==0 {
+	.f#{$i} {
+		font-size: #{$i}rpx;
+	}
+
+	// }
+}
+
+$colors: #111, #222, #333, #444, #555, #666, #777, #888, #999, #000, #aaa, #bbb, #ccc, #ddd, #eee, #fff;
+$sort: a, b, c, d, e, f;
+
+@for $i from 1 through 16 {
+	@if $i ==10 {
+		.c000 {
+			color: nth($colors, $i)
+		}
+	}
+
+	@else if $i>10 {
+		.c#{nth($sort,$i - 10)}#{nth($sort,$i - 10)}#{nth($sort,$i - 10)} {
+			color: nth($colors, $i)
+		}
+	}
+
+	@else {
+		.c#{$i}#{$i}#{$i} {
+			color: nth($colors, $i);
+		}
+	}
+}
+
+.bold {
+	font-weight: bold;
+}
+
+.nowrap {
+	white-space: nowrap;
+}
+
+/*
+ * 字体类end
+*/
+
+/*
+ * 边距
+*/
+@for $i from 1 through 100 {
+	.pt#{$i} {
+		padding-top: #{$i}rpx;
+	}
+
+	.pr#{$i} {
+		padding-right: #{$i}rpx;
+	}
+
+	.pb#{$i} {
+		padding-bottom: #{$i}rpx;
+	}
+
+	.pl#{$i} {
+		padding-left: #{$i}rpx;
+	}
+
+	.mt#{$i} {
+		margin-top: #{$i}rpx;
+	}
+
+	.mr#{$i} {
+		margin-right: #{$i}rpx;
+	}
+
+	.mb#{$i} {
+		margin-bottom: #{$i}rpx;
+	}
+
+	.ml#{$i} {
+		margin-left: #{$i}rpx;
+	}
+}
+
+.ellipsis {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.price_num {
+	font-size: 24rpx;
+	font-weight: 800;
+	color: #FF1B1B;
+
+	.sub_num {
+		font-size: 28rpx;
+	}
+}
+
+.active {
+	&:active {
+		filter: brightness(0.8);
+	}
+}

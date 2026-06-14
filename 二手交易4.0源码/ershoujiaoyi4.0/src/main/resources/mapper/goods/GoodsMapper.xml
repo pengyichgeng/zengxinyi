@@ -1,0 +1,1045 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.goods.dao.GoodsDao">
+    <update id="updateByGoodId">
+        update goods
+        set good_price = #{totalPrice} where good_id = #{goodId}
+    </update>
+    <!--    <resultMap type="com.sqx.modules.goods.vo.GoodsVo" id="ScTableDataVoMap">-->
+<!--        <result property="dataJson" column="data_json"-->
+<!--                typeHandler="com.sqx.modules.utils.typeHandler.DataJsonListTypeHandler"/>-->
+<!--    </resultMap>-->
+
+
+    <select id="getAdminGoodsList" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select
+        g.*,
+        u.user_name as userName,
+        u.phone as phone,
+        u.avatar as avatar,
+        lt.label as label,
+        gt.type_name as typeName,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        gr.id as recoveryId
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join goods_recovery gr on g.recovery_id = gr.id
+        <where>
+<!--             and (g.recycle_status is null or g.recycle_status = 1) -->
+            <if test="goodsVo.brandName!=null and goodsVo.brandName!=''">
+                and b.brand_name like concat('%',#{goodsVo.brandName},'%')
+            </if>
+            <if test="goodsVo.typeId!=null and goodsVo.typeId!=''">
+                and g.type_id = #{goodsVo.typeId}
+            </if>
+            <if test="goodsVo.userName!=null and goodsVo.userName!=''">
+                and u.user_name like concat('%',#{goodsVo.userName},'%')
+            </if>
+            <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+                and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+            </if>
+            <if test="goodsVo.province!=null and goodsVo.province!=''">
+                and g.province like concat('%',#{goodsVo.province},'%')
+            </if>
+            <if test="goodsVo.city!=null and goodsVo.city!=''">
+                and (g.city like concat('%',#{goodsVo.city},'%') or g.province like concat('%',#{goodsVo.city},'%'))
+            </if>
+            <if test="goodsVo.district!=null and goodsVo.district!=''">
+                and g.district like concat('%',#{goodsVo.district},'%')
+            </if>
+            <if test="goodsVo.status!=null">
+                and g.`status` = #{goodsVo.status}
+            </if>
+            <if test="goodsVo.isEnable!=null">
+                and g.is_enable = #{goodsVo.isEnable}
+            </if>
+            <if test="goodsVo.goodStatus!=null">
+                and g.good_status = #{goodsVo.goodStatus}
+            </if>
+            <if test="goodsVo.isRecommend!=null">
+                and g.is_recommend = #{goodsVo.isRecommend}
+            </if>
+            <if test="goodsVo.labelId!=null and goodsVo.labelId!=''">
+                and g.label_id = #{goodsVo.labelId}
+            </if>
+<!--            <if test="goodsVo.recycleStatus!=null">-->
+<!--                and g.recycle_status = #{goodsVo.recycleStatus}-->
+<!--            </if>-->
+<!--            <if test="goodsVo.stockStatus!=null">-->
+<!--                and g.stock_status = #{goodsVo.stockStatus}-->
+<!--            </if>-->
+        </where>
+        GROUP BY g.good_id
+        order by g.create_time desc
+    </select>
+    <select id="getRecycleGoodsList" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select
+        g.*,
+        u.user_name as userName,
+        u.phone as phone,
+        u.avatar as avatar,
+        lt.label as label,
+        gt.type_name as typeName,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        gr.id as recoveryId
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join goods_recovery gr on g.recovery_id = gr.id
+        <where>
+            and g.good_status = 1 and g.recycle_status = 1
+            <if test="goodsVo.brandName!=null and goodsVo.brandName!=''">
+                and b.brand_name like concat('%',#{goodsVo.brandName},'%')
+            </if>
+            <if test="goodsVo.typeId!=null and goodsVo.typeId!=''">
+                and g.type_id = #{goodsVo.typeId}
+            </if>
+            <if test="goodsVo.userName!=null and goodsVo.userName!=''">
+                and u.user_name like concat('%',#{goodsVo.userName},'%')
+            </if>
+            <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+                and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+            </if>
+            <if test="goodsVo.province!=null and goodsVo.province!=''">
+                and g.province like concat('%',#{goodsVo.province},'%')
+            </if>
+            <if test="goodsVo.city!=null and goodsVo.city!=''">
+                and (g.city like concat('%',#{goodsVo.city},'%') or g.province like concat('%',#{goodsVo.city},'%'))
+            </if>
+            <if test="goodsVo.district!=null and goodsVo.district!=''">
+                and g.district like concat('%',#{goodsVo.district},'%')
+            </if>
+            <if test="goodsVo.status!=null">
+                and g.`status` = #{goodsVo.status}
+            </if>
+            <if test="goodsVo.isEnable!=null">
+                and g.is_enable = #{goodsVo.isEnable}
+            </if>
+            <if test="goodsVo.isRecommend!=null">
+                and g.is_recommend = #{goodsVo.isRecommend}
+            </if>
+            <if test="goodsVo.labelId!=null and goodsVo.labelId!=''">
+                and g.label_id = #{goodsVo.labelId}
+            </if>
+        </where>
+        GROUP BY g.good_id
+        order by g.create_time desc
+    </select>
+    <select id="getGoodsList" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        where g.`status` = 1 and g.is_enable =1 and g.good_status = 0
+        <if test="goodsVo.isRecommend != null and goodsVo.isRecommend != ''">
+            and g.is_recommend = #{goodsVo.isRecommend}
+        </if>
+<!--        <if test="goodsVo.lng != null and goodsVo.lng != ''">-->
+<!--            and g.lng = #{goodsVo.lng}-->
+<!--        </if>-->
+<!--        <if test="goodsVo.lat != null and goodsVo.lat != ''">-->
+<!--            and g.lat = #{goodsVo.lat}-->
+<!--        </if>-->
+        <if test="goodsVo.brandName != null and goodsVo.brandName != ''">
+            and (b.brand_name like concat('%',#{goodsVo.brandName},'%') or gt.type_name like concat('%',#{goodsVo.brandName},'%')
+                or g.good_title like concat('%',#{goodsVo.brandName},'%'))
+        </if>
+        <if test="goodsVo.typeId != null and goodsVo.typeId != ''">
+            and g.type_id = #{goodsVo.typeId}
+        </if>
+        <if test="goodsVo.labelId != null and goodsVo.labelId != ''">
+            and g.label_id = #{goodsVo.labelId}
+        </if>
+<!--        <if test="goodsVo.province!=null and goodsVo.province!=''">-->
+<!--            and g.province like concat('%',#{goodsVo.province},'%')-->
+<!--        </if>-->
+        <if test="goodsVo.city!=null and goodsVo.city!=''">
+            and g.city like concat('%',#{goodsVo.city},'%')
+        </if>
+        <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+            and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+        </if>
+<!--        <if test="goodsVo.district!=null and goodsVo.district!=''">-->
+<!--            and g.district like concat('%',#{goodsVo.district},'%')-->
+<!--        </if>-->
+<!--        <if test="goodsVo.userId!=null">-->
+<!--            and g.user_id = #{goodsVo.userId}-->
+<!--        </if>-->
+        <if test="goodsVo.brandId!=null">
+            and g.brand_id = #{goodsVo.brandId}
+        </if>
+        ORDER BY g.is_top = 1 DESC,
+        <choose>
+            <when test="goodsVo.typeId == null or goodsVo.typeId == ''">
+                CASE
+                WHEN needCount > 0 THEN needCount
+                ELSE 0
+                END DESC,
+                g.create_time desc
+            </when>
+            <otherwise>
+                g.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+    <select id="getGoodListByIsRecommend" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        where g.`status` = 1 and g.is_enable =1 and g.good_status = 0
+        <if test="goodsVo.isRecommend != null and goodsVo.isRecommend != ''">
+            and g.is_recommend = #{goodsVo.isRecommend}
+        </if>
+        <!--        <if test="goodsVo.lng != null and goodsVo.lng != ''">-->
+        <!--            and g.lng = #{goodsVo.lng}-->
+        <!--        </if>-->
+        <!--        <if test="goodsVo.lat != null and goodsVo.lat != ''">-->
+        <!--            and g.lat = #{goodsVo.lat}-->
+        <!--        </if>-->
+        <if test="goodsVo.brandName != null and goodsVo.brandName != ''">
+            and (b.brand_name like concat('%',#{goodsVo.brandName},'%') or gt.type_name like concat('%',#{goodsVo.brandName},'%')
+            or g.good_title like concat('%',#{goodsVo.brandName},'%'))
+        </if>
+        <if test="goodsVo.typeId != null and goodsVo.typeId != ''">
+            and g.type_id = #{goodsVo.typeId}
+        </if>
+        <if test="goodsVo.labelId != null and goodsVo.labelId != ''">
+            and g.label_id = #{goodsVo.labelId}
+        </if>
+        <!--        <if test="goodsVo.province!=null and goodsVo.province!=''">-->
+        <!--            and g.province like concat('%',#{goodsVo.province},'%')-->
+        <!--        </if>-->
+        <if test="goodsVo.city!=null and goodsVo.city!=''">
+            and g.city like concat('%',#{goodsVo.city},'%')
+        </if>
+        <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+            and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+        </if>
+        <!--        <if test="goodsVo.district!=null and goodsVo.district!=''">-->
+        <!--            and g.district like concat('%',#{goodsVo.district},'%')-->
+        <!--        </if>-->
+        <!--        <if test="goodsVo.userId!=null">-->
+        <!--            and g.user_id = #{goodsVo.userId}-->
+        <!--        </if>-->
+        <if test="goodsVo.brandId!=null">
+            and g.brand_id = #{goodsVo.brandId}
+        </if>
+        ORDER BY g.is_top = 1 DESC,
+        <choose>
+            <when test="goodsVo.typeId == null or goodsVo.typeId == ''">
+                g.create_time desc
+            </when>
+            <otherwise>
+                g.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+    <select id="getMyGoodsList" resultType="com.sqx.modules.goods.entity.Goods">
+        select
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        <where>
+            <if test="goods.userId!=null and goods.userId!=''">
+                and g.user_id = #{goods.userId}
+            </if>
+            <if test="goods.status!=null">
+                and g.`status` = #{goods.status}
+            </if>
+                and g.good_status = 0
+            <if test="goods.isEnable != null and goods.isEnable==1">
+                and g.is_enable = 1 and g.`status` = 1
+            </if>
+            <if test="goods.isEnable != null and goods.isEnable==0">
+                and g.is_enable = 0 and g.`status` = 1
+            </if>
+            <if test="goods.goodTitle!=null and goods.goodTitle!=''">
+                and g.good_title like concat('%',#{goods.goodTitle},'%')
+            </if>
+        </where>
+        order by g.is_top = 1 DESC,g.create_time desc
+    </select>
+    <select id="getGoodsById" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        gr.name as recoveryName,
+        <if test="loginUserId!=null">
+            (
+            SELECT
+            IF
+            ( count(*)> 0, 1, 0 )
+            FROM
+            sc_follow f
+            WHERE
+            f.by_id = g.good_id
+            AND f.user_id = #{loginUserId}
+            AND f.classify = 2
+            ) AS isFollow,
+            ( SELECT count(*) FROM sc_follow f WHERE f.by_id = g.good_id AND f.user_id = #{loginUserId} AND f.classify = 1) AS isFollowMe,
+            ( SELECT count(*) FROM sc_follow f WHERE f.by_id = g.good_id AND f.user_id = #{loginUserId} AND f.classify = 2 ) AS isNeedMe,
+        </if>
+        (select count(*) from goods_message gm where gm.good_id = g.good_id and gm.is_delete=0) as messageCount,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 1) as followCount
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join goods_recovery gr on gr.id = g.recovery_id
+        where g.good_id = #{goodId}
+    </select>
+    <select id="getFollowGoodsList" resultType="com.sqx.modules.goods.entity.Goods">
+        select s.*,
+        (select count(*) from sc_follow f where f.by_id = s.good_id and f.classify = 2) as needCount
+        from sc_follow sc
+        left join goods s on sc.by_id = s.good_id
+        where s.good_id is not null
+        <if test="follow.classify!=null">
+            and sc.classify = #{follow.classify}
+        </if>
+        order by sc.create_time desc
+    </select>
+    <select id="getGoodsByCoordinates" resultType="com.sqx.modules.goods.entity.Goods">
+        select g.*,
+        u.user_name,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        where g.`status` = 1
+        and g.is_enable = 1
+        and g.lng = #{lng}
+        and g.lat = #{lat}
+        <if test="typeId != null and typeId != ''">
+        and g.type_id = #{typeId}
+        </if>
+        ORDER BY g.is_top = 1 DESC,
+        <choose>
+            <when test="typeId == null or typeId == ''">
+                CASE
+                WHEN needCount > 0 THEN needCount
+                ELSE 0
+                END DESC,
+                g.create_time desc
+            </when>
+            <otherwise>
+                g.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+    <select id="getTypeIdsByGoodIds" resultType="java.lang.Long">
+        SELECT DISTINCT type_id
+        FROM goods
+        WHERE good_id IN
+        <foreach collection="goodIds" item="itemId" open="(" separator="," close=")">
+            #{itemId}
+        </foreach>
+    </select>
+    <select id="selectDynamicHomepage" parameterType="java.util.Map"  resultType="com.sqx.modules.goods.entity.Goods">
+        select g.*,(select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount,
+               u.avatar as avatar,
+               u.user_name as userName
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        where  g.`status` = 1
+        and g.good_status = 0
+        and g.is_enable = 1
+        and g.user_id = #{params.byUserId}
+        order by g.create_time desc
+        <if test="params.page != null and params.limit != null">
+         limit #{params.page},#{params.limit}
+        </if>
+    </select>
+    <select id="selectByUserId" resultType="com.sqx.modules.goods.entity.Goods">
+        select g.* from goods g
+        where g.user_id = #{userId}
+          and taskId=#{taskId}
+          and g.`status` = 1 and g.is_enable = 1
+          AND DATE(g.create_time) = CURDATE()
+    </select>
+    <select id="getGoodsByTypeExcludingId" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        SELECT g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 1) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue
+        FROM goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        WHERE g.`status` = 1 and g.is_enable = 1
+        and g.user_id != #{goodsVo.userId}
+        <!-- and g.lng = #{goodsVo.lng}
+        and g.lat = #{goodsVo.lat} -->
+          <if test="goodsVo.isRecommend != null and goodsVo.isRecommend != ''">
+        and g.is_recommend = #{goodsVo.isRecommend}
+        </if>
+        <if test="typeIds != null and typeIds.size > 0">
+        and g.type_id IN
+        <foreach collection="typeIds" item="typeId" open="(" separator="," close=")">
+            #{typeId}
+        </foreach>
+        </if>
+        <if test="allGoodIds != null and allGoodIds.size > 0">
+        AND g.good_id NOT IN
+        <foreach collection="allGoodIds" item="excludeGoodId" open="(" separator="," close=")">
+            #{excludeGoodId}
+        </foreach>
+        </if>
+        ORDER BY g.is_top = 1 DESC,
+        <choose>
+            <when test="goodsVo.typeId == null or goodsVo.typeId == ''">
+                CASE
+                WHEN needCount > 0 THEN needCount
+                ELSE 0
+                END DESC,
+                g.create_time desc
+            </when>
+            <otherwise>
+                g.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+    <select id="selectNeedCount" resultType="java.lang.Integer">
+        select count(*)  as needCount from sc_follow f
+        LEFT JOIN goods g on f.by_id = g.good_id and f.classify = 2
+        where  g.`status` = 1
+          and g.is_enable = 1
+          and g.user_id = #{byUserId}
+        order by g.create_time desc
+    </select>
+    <select id="selectNeedCount1" resultType="java.lang.Integer">
+        select count(*) as needCount from sc_follow f
+        LEFT JOIN trends t on f.by_id = t.trends_id and f.classify = 2
+        where  t.`status` = 1
+          and t.user_id = #{byUserId}
+        order by t.create_time desc
+    </select>
+    <select id="getGoodsByIsRecommend" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select DISTINCT
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join sharing_encryption se on g.good_id = se.good_id
+        where g.`status` = 1 and g.is_enable =1 and g.good_status = 0
+<!--        <if test="goodsVo.lng != null and goodsVo.lng != ''">-->
+<!--            and g.lng = #{goodsVo.lng}-->
+<!--        </if>-->
+<!--        <if test="goodsVo.lat != null and goodsVo.lat != ''">-->
+<!--            and g.lat = #{goodsVo.lat}-->
+<!--        </if>-->
+        <if test="goodsVo.brandName != null and goodsVo.brandName != ''">
+            and (b.brand_name like concat('%',#{goodsVo.brandName},'%') or gt.type_name like concat('%',#{goodsVo.brandName},'%')
+            or g.good_title like concat('%',#{goodsVo.brandName},'%') or se.encrypt_link like concat('%',#{goodsVo.brandName},'%'))
+        </if>
+        <if test="goodsVo.typeId != null and goodsVo.typeId != ''">
+            and g.type_id = #{goodsVo.typeId}
+        </if>
+        <if test="goodsVo.labelId != null and goodsVo.labelId != ''">
+            and g.label_id = #{goodsVo.labelId}
+        </if>
+<!--        <if test="goodsVo.province!=null and goodsVo.province!=''">-->
+<!--            and g.province like concat('%',#{goodsVo.province},'%')-->
+<!--        </if>-->
+        <if test="goodsVo.city!=null and goodsVo.city!=''">
+            and (g.city like concat('%',#{goodsVo.city},'%'))
+        </if>
+        <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+            and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+        </if>
+<!--        <if test="goodsVo.district!=null and goodsVo.district!=''">-->
+<!--            and g.district like concat('%',#{goodsVo.district},'%')-->
+<!--        </if>-->
+        <if test="goodsVo.userId!=null">
+            and g.user_id = #{goodsVo.userId}
+        </if>
+        <if test="goodsVo.brandId!=null">
+            and g.brand_id = #{goodsVo.brandId}
+        </if>
+        ORDER BY g.is_top = 1 DESC,
+        <choose>
+            <when test="goodsVo.typeId == null or goodsVo.typeId == ''">
+                CASE
+                WHEN needCount > 0 THEN needCount
+                ELSE 0
+                END DESC,
+                g.create_time desc
+            </when>
+            <otherwise>
+                g.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="getGoodsByIsRecommend1" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 1) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        where g.`status` = 1 and g.is_enable =1 and g.is_recommend = 1 and g.good_status = 0
+        <if test="goodsVo.lng != null and goodsVo.lng != ''">
+            and g.lng = #{goodsVo.lng}
+        </if>
+        <if test="goodsVo.lat != null and goodsVo.lat != ''">
+            and g.lat = #{goodsVo.lat}
+        </if>
+        <if test="goodsVo.brandName != null and goodsVo.brandName != ''">
+            and (b.brand_name like concat('%',#{goodsVo.brandName},'%') or gt.type_name like concat('%',#{goodsVo.brandName},'%'))
+        </if>
+        <if test="goodsVo.typeId != null and goodsVo.typeId != ''">
+            and g.type_id = #{goodsVo.typeId}
+        </if>
+        <if test="goodsVo.labelId != null and goodsVo.labelId != ''">
+            and g.label_id = #{goodsVo.labelId}
+        </if>
+        <if test="goodsVo.province!=null and goodsVo.province!=''">
+            and g.province like concat('%',#{goodsVo.province},'%')
+        </if>
+        <if test="goodsVo.city!=null and goodsVo.city!=''">
+            and (g.city like concat('%',#{goodsVo.city},'%') or g.province like concat('%',#{goodsVo.city},'%'))
+        </if>
+        <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+            and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+        </if>
+        <if test="goodsVo.district!=null and goodsVo.district!=''">
+            and g.district like concat('%',#{goodsVo.district},'%')
+        </if>
+        <if test="goodsVo.userId!=null">
+            and g.user_id = #{goodsVo.userId}
+        </if>
+        <if test="goodsVo.city!=null">
+            and g.city = #{goodsVo.city}
+        </if>
+        ORDER BY g.is_top = 1 DESC,
+        <choose>
+            <when test="goodsVo.typeId == null or goodsVo.typeId == ''">
+                CASE
+                WHEN needCount > 0 THEN needCount
+                ELSE 0
+                END DESC,
+                g.create_time desc
+            </when>
+            <otherwise>
+                g.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+    <select id="getGoodsByIsRecommendByPrice" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 1) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue,
+        (6371 * acos(cos(radians(#{goodsVo.latitude})) * cos(radians(g.lat)) * cos(radians(g.lng)
+        - radians(#{goodsVo.longitude})) + sin(radians(#{goodsVo.latitude})) * sin(radians(g.lat)))) as distance
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        where g.`status` = 1 and g.is_enable = 1 and g.good_status = 0
+        <if test="goodsVo.lng != null and goodsVo.lng != ''">
+            and g.lng = #{goodsVo.lng}
+        </if>
+        <if test="goodsVo.lat != null and goodsVo.lat != ''">
+            and g.lat = #{goodsVo.lat}
+        </if>
+        <if test="goodsVo.brandName != null and goodsVo.brandName != ''">
+            and (b.brand_name like concat('%',#{goodsVo.brandName},'%') or gt.type_name like concat('%',#{goodsVo.brandName},'%'))
+        </if>
+        <if test="goodsVo.typeId != null and goodsVo.typeId != ''">
+            and g.type_id = #{goodsVo.typeId}
+        </if>
+        <if test="goodsVo.labelId != null and goodsVo.labelId != ''">
+            and g.label_id = #{goodsVo.labelId}
+        </if>
+        <if test="goodsVo.province!=null and goodsVo.province!=''">
+            and g.province like concat('%',#{goodsVo.province},'%')
+        </if>
+        <if test="goodsVo.city!=null and goodsVo.city!=''">
+            and (g.city like concat('%',#{goodsVo.city},'%') or g.province like concat('%',#{goodsVo.city},'%'))
+        </if>
+        <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+            and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+        </if>
+        <if test="goodsVo.district!=null and goodsVo.district!=''">
+            and g.district like concat('%',#{goodsVo.district},'%')
+        </if>
+        <if test="goodsVo.userId!=null">
+            and g.user_id = #{goodsVo.userId}
+        </if>
+        <if test="goodsVo.searchType != null">
+            <choose>
+                <when test="goodsVo.searchType == 1">
+                    <choose>
+                        <when test="goodsVo.subSearchType  != null and goodsVo.subSearchType == 1">
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.subSearchType  != null and goodsVo.subSearchType == 2">
+                            order by distance asc
+                        </when>
+                        <when test="goodsVo.subSearchType  != null and goodsVo.subSearchType == 3">
+                            order by u.credit_score desc
+                        </when>
+                    </choose>
+                </when>
+                <when test="goodsVo.searchType == 2">
+                    <choose>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 1">
+                            and g.create_time &gt;= date_sub(now(), interval 1 week)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 2">
+                            and g.create_time &gt;= date_sub(now(), interval 7 day)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 3">
+                            and g.create_time &gt;= date_sub(now(), interval 15 day)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 4">
+                            and g.create_time &gt;= date_sub(now(), interval 30 day)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 5">
+                            and YEARWEEK(g.create_time, 1) = YEARWEEK(now(), 1)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 6">
+                            and YEARWEEK(g.create_time, 1) = YEARWEEK(now(), 1) - 1
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 7">
+                            and g.create_time &gt;= date_sub(now(), interval 1 month)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 8">
+                            and g.create_time &gt;= date_sub(now(), interval 2 month)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 9">
+                            and DATE(g.create_time) &gt;= #{goodsVo.startDate} and DATE(g.create_time) &lt;= #{goodsVo.endDate}
+                            order by g.create_time desc
+                        </when>
+                    </choose>
+                </when>
+                <when test="goodsVo.searchType == 3">
+                    <choose>
+                        <when test="goodsVo.priceOrder != null and goodsVo.priceOrder == 1">
+                            order by g.good_price asc
+                        </when>
+                        <when test="goodsVo.priceOrder != null and goodsVo.priceOrder == 2">
+                            order by g.good_price desc
+                        </when>
+                    </choose>
+                </when>
+                <when test="goodsVo.searchType == 4">
+                    <if test="goodsVo.longitude !=null and goodsVo.latitude!=null">
+                        and (g.lng = #{goodsVo.longitude} and g.lat = #{goodsVo.latitude})
+                    </if>
+                </when>
+            </choose>
+        </if>
+        ORDER BY g.good_price asc,g.create_time DESC
+    </select>
+    <select id="getGoodsListByPrice" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 1) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        where g.`status` = 1 and g.is_enable =1 and g.good_status = 0
+        <if test="goodsVo.lng != null and goodsVo.lng != ''">
+            and g.lng = #{goodsVo.lng}
+        </if>
+        <if test="goodsVo.lat != null and goodsVo.lat != ''">
+            and g.lat = #{goodsVo.lat}
+        </if>
+        <if test="goodsVo.brandName != null and goodsVo.brandName != ''">
+            and (b.brand_name like concat('%',#{goodsVo.brandName},'%') or gt.type_name like concat('%',#{goodsVo.brandName},'%'))
+        </if>
+        <if test="goodsVo.typeId != null and goodsVo.typeId != ''">
+            and g.type_id = #{goodsVo.typeId}
+        </if>
+        <if test="goodsVo.labelId != null and goodsVo.labelId != ''">
+            and g.label_id = #{goodsVo.labelId}
+        </if>
+        <if test="goodsVo.province!=null and goodsVo.province!=''">
+            and g.province like concat('%',#{goodsVo.province},'%')
+        </if>
+        <if test="goodsVo.city!=null and goodsVo.city!=''">
+            and (g.city like concat('%',#{goodsVo.city},'%') or g.province like concat('%',#{goodsVo.city},'%'))
+        </if>
+        <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+            and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+        </if>
+        <if test="goodsVo.district!=null and goodsVo.district!=''">
+            and g.district like concat('%',#{goodsVo.district},'%')
+        </if>
+        <if test="goodsVo.userId!=null">
+            and g.user_id = #{goodsVo.userId}
+        </if>
+        ORDER BY g.good_price,g.create_time ASC
+    </select>
+    <select id="getGoodsListByCity" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        where g.`status` = 1 and g.is_enable =1
+        <if test="goodsVo.lng != null and goodsVo.lng != ''">
+            and g.lng = #{goodsVo.lng}
+        </if>
+        <if test="goodsVo.lat != null and goodsVo.lat != ''">
+            and g.lat = #{goodsVo.lat}
+        </if>
+        <if test="goodsVo.brandName != null and goodsVo.brandName != ''">
+            and (b.brand_name like concat('%',#{goodsVo.brandName},'%') or gt.type_name like concat('%',#{goodsVo.brandName},'%'))
+        </if>
+        <if test="goodsVo.typeId != null and goodsVo.typeId != ''">
+            and g.type_id = #{goodsVo.typeId}
+        </if>
+        <if test="goodsVo.labelId != null and goodsVo.labelId != ''">
+            and g.label_id = #{goodsVo.labelId}
+        </if>
+        <if test="goodsVo.province!=null and goodsVo.province!=''">
+            and g.province like concat('%',#{goodsVo.province},'%')
+        </if>
+        <if test="goodsVo.city!=null and goodsVo.city!=''">
+            and (g.city like concat('%',#{goodsVo.city},'%') or g.province like concat('%',#{goodsVo.city},'%'))
+        </if>
+        <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+            and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+        </if>
+        <if test="goodsVo.district!=null and goodsVo.district!=''">
+            and g.district like concat('%',#{goodsVo.district},'%')
+        </if>
+        <if test="goodsVo.userId!=null">
+            and g.user_id = #{goodsVo.userId}
+        </if>
+        <if test="goodsVo.city!=null">
+            and g.city = #{goodsVo.city}
+        </if>
+        ORDER BY
+        <choose>
+            <when test="goodsVo.typeId == null or goodsVo.typeId == ''">
+                needCount DESC
+            </when>
+            <otherwise>
+                g.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+    <select id="getGoodsBySearchList" resultType="com.sqx.modules.goods.vo.GoodsVo">
+        select DISTINCT
+        g.*,
+        u.user_name,
+        u.phone,
+        u.avatar,
+        lt.label,
+        gt.type_name,
+        b.brand_name as brandName,
+        d.degree_name as degreeName,
+        (select count(*) from sc_follow f where f.by_id = g.good_id and f.classify = 2) as needCount,
+        sk.id as id,sk.price as price,sk.attribute_name as attributeName,sk.attribute_value as attributeValue
+        <if test="goodsVo.latitude != null or goodsVo.longitude != null">
+            ,(6371 * acos(cos(radians(#{goodsVo.latitude})) * cos(radians(g.lat)) * cos(radians(g.lng)
+            - radians(#{goodsVo.longitude})) + sin(radians(#{goodsVo.latitude})) * sin(radians(g.lat)))) as distance
+        </if>
+        from goods g
+        left join tb_user u on g.user_id = u.user_id
+        left join label_type lt on lt.label_id = g.label_id
+        left join goods_type gt on g.type_id = gt.type_id
+        left join goods_specifications sk on g.sku_id = sk.id
+        left join brand b on b.id = g.brand_id
+        left join goods_degree d on d.id = g.degree_id
+        left join sharing_encryption se on g.good_id = se.good_id
+        where g.`status` = 1 and g.is_enable =1 and g.good_status = 0
+        <if test="goodsVo.isRecommend != null and goodsVo.isRecommend != ''">
+            and g.is_recommend = #{goodsVo.isRecommend}
+        </if>
+        <if test="goodsVo.brandName != null and goodsVo.brandName != ''">
+            and (b.brand_name like concat('%',#{goodsVo.brandName},'%')
+            or gt.type_name like concat('%',#{goodsVo.brandName},'%')
+            or g.good_title like concat('%',#{goodsVo.brandName},'%')
+            or se.encrypt_link like concat('%',#{goodsVo.brandName},'%'))
+        </if>
+        <if test="goodsVo.typeId != null and goodsVo.typeId != ''">
+            and g.type_id = #{goodsVo.typeId}
+        </if>
+        <if test="goodsVo.labelId != null and goodsVo.labelId != ''">
+            and g.label_id = #{goodsVo.labelId}
+        </if>
+        <if test="goodsVo.city!=null and goodsVo.city!=''">
+            and g.city like concat('%',#{goodsVo.city},'%')
+        </if>
+        <!--        <if test="goodsVo.district!=null and goodsVo.district!=''">-->
+        <!--            and g.district like concat('%',#{goodsVo.district},'%')-->
+        <!--        </if>-->
+        <if test="goodsVo.goodTitle!=null and goodsVo.goodTitle!=''">
+            and g.good_title like concat('%',#{goodsVo.goodTitle},'%')
+        </if>
+<!--        <if test="goodsVo.userId!=null">-->
+<!--            and g.user_id = #{goodsVo.userId}-->
+<!--        </if>-->
+        <if test="goodsVo.brandId!=null">
+            and g.brand_id = #{goodsVo.brandId}
+        </if>
+        <if test="goodsVo.latitude != null or goodsVo.longitude != null">
+            AND (6371 * ACOS(COS(RADIANS(#{goodsVo.latitude}))
+            * COS(RADIANS(g.lat)) * COS(RADIANS(g.lng) - RADIANS(#{goodsVo.longitude}))
+            + SIN(RADIANS(#{goodsVo.latitude})) * SIN(RADIANS(g.lat)))) IS NOT NULL
+            AND (6371 * ACOS(COS(RADIANS(#{goodsVo.latitude}))
+            * COS(RADIANS(g.lat)) * COS(RADIANS(g.lng) - RADIANS(#{goodsVo.longitude}))
+            + SIN(RADIANS(#{goodsVo.latitude})) * SIN(RADIANS(g.lat)))) &lt;= 100
+        </if>
+        <if test="goodsVo.searchType != null">
+            <choose>
+                <when test="goodsVo.searchType == 1">
+                    <choose>
+                        <when test="goodsVo.subSearchType  != null and goodsVo.subSearchType == 1">
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.subSearchType  != null and goodsVo.subSearchType == 2">
+                            order by distance asc, g.create_time desc
+                        </when>
+                        <when test="goodsVo.subSearchType  != null and goodsVo.subSearchType == 3">
+                            order by u.credit_score desc
+                        </when>
+                    </choose>
+                </when>
+                <when test="goodsVo.searchType == 2">
+                    <choose>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 1">
+                            and g.create_time &gt;= date_sub(now(), interval 1 week)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 2">
+                            and g.create_time &gt;= date_sub(now(), interval 7 day)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 3">
+                            and g.create_time &gt;= date_sub(now(), interval 15 day)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 4">
+                            and g.create_time &gt;= date_sub(now(), interval 30 day)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 5">
+                            and YEARWEEK(g.create_time, 1) = YEARWEEK(now(), 1)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 6">
+                            and YEARWEEK(g.create_time, 1) = YEARWEEK(now(), 1) - 1
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 7">
+                            and g.create_time &gt;= date_sub(now(), interval 1 month)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 8">
+                            and g.create_time &gt;= date_sub(now(), interval 2 month)
+                            order by g.create_time desc
+                        </when>
+                        <when test="goodsVo.timeRange != null and goodsVo.timeRange == 9">
+                            and DATE(g.create_time) &gt;= #{goodsVo.startDate} and DATE(g.create_time) &lt;=
+                            #{goodsVo.endDate}
+                            order by g.create_time desc
+                        </when>
+                    </choose>
+                </when>
+                <when test="goodsVo.searchType == 3">
+                    <choose>
+                        <when test="goodsVo.priceOrder != null and goodsVo.priceOrder == 1">
+                            order by g.good_price asc
+                        </when>
+                        <when test="goodsVo.priceOrder != null and goodsVo.priceOrder == 2">
+                            order by g.good_price desc
+                        </when>
+                        <when test="goodsVo.priceOrder == null">
+                            order by g.create_time desc
+                        </when>
+                    </choose>
+                </when>
+                <when test="goodsVo.searchType == 4">
+                    <choose>
+                        <when test="goodsVo.province !=null or goodsVo.city != null or goodsVo.district != null">
+                            and (g.province = #{goodsVo.province} or g.city = #{goodsVo.city} or g.district =
+                            #{goodsVo.district})
+                        </when>
+                    </choose>
+                </when>
+            </choose>
+        </if>
+    </select>
+    <select id="selectPageByUserId" resultType="com.sqx.modules.goods.entity.Goods">
+        SELECT
+            g.*,
+            ( select count(*)  as needCount from sc_follow f
+            LEFT JOIN goods g on f.by_id = g.good_id and f.classify = 2)AS needCount
+        FROM
+            goods g
+        WHERE
+            g.user_id = #{byUserId}
+          AND g.status = 1
+          AND g.is_enable = 1
+          AND g.good_status = 0
+        ORDER BY
+            g.create_time DESC;
+    </select>
+    <select id="queryPageByUserId" resultType="com.sqx.modules.goods.entity.Goods">
+        SELECT
+            g.*,
+            ( select count(*)  as needCount from sc_follow f
+              WHERE f.by_id = g.good_id and f.classify = 2)AS needCount,
+            u.user_name as userName,
+            u.avatar as avatar,
+            u.user_id as userId
+        FROM
+            goods g
+        left join tb_user u on g.user_id = u.user_id
+        WHERE
+            g.user_id = #{byUserId}
+          AND g.status = 1
+          AND g.is_enable = 1
+          AND g.good_status = 0
+        ORDER BY
+            g.create_time DESC
+    </select>
+    <select id="countByGoodId" resultType="java.lang.Integer">
+        select count(*) from goods
+        where good_id = #{goodId}
+        and status = 1
+        and is_enable = 0
+    </select>
+</mapper>

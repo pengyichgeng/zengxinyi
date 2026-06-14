@@ -1,0 +1,11 @@
+const iconFiles = require.context('@/static', false, /^.*icon_mine_.*\.(png|jpg|jpeg|svg|webp|gif)$/)
+
+const icons = iconFiles.keys().reduce((icons, iconPath) => {
+  const iconUrl = iconPath.replace(/^\.\//, '')
+  const iconName = iconUrl.replace(/\.(png|jpg|jpeg|svg|webp|gif)$/, '')
+  const icon = iconFiles(iconPath)
+  icons[iconName] = icon
+  return icons
+}, {})
+
+export default icons

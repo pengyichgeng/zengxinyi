@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.sign.dao.GoldRecordsDao">
+
+    <resultMap id="BaseResultMap" type="com.sqx.modules.sign.entity.GoldRecords">
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="userId" column="user_id" jdbcType="INTEGER"/>
+            <result property="goldChange" column="gold_change" jdbcType="INTEGER"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="relatedId" column="related_id" jdbcType="INTEGER"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,gold_change,
+        remark,related_id,create_time
+    </sql>
+    <select id="selectPageByAllList" resultType="com.sqx.modules.sign.entity.GoldRecords">
+        select
+        gr.id,gr.user_id,gr.gold_change,
+        gr.remark,gr.related_id,gr.create_time,gr.gold_coins,
+        tu.phone as phone,tu.user_name as userName,tu.avatar as avatar
+        from gold_records gr
+        left join tb_user tu on gr.user_id = tu.user_id
+        <where>
+            <if test="goldRecords.userId != null and goldRecords.userId != ''">
+                and gr.user_id = #{goldRecords.userId}
+            </if>
+            <if test="goldRecords.goldChange != null and goldRecords.goldChange != ''">
+                and gr.gold_change = #{goldRecords.goldChange}
+            </if>
+            <if test="goldRecords.remark != null and goldRecords.remark != ''">
+                and gr.remark like concat('%',#{goldRecords.remark},'%')
+            </if>
+            <if test="goldRecords.relatedId != null and goldRecords.relatedId != ''">
+                and gr.related_id = #{goldRecords.relatedId}
+            </if>
+            <if test="goldRecords.phone != null and goldRecords.phone !=''">
+                and tu.phone like concat('%',#{goldRecords.phone},'%')
+            </if>
+            <if test="goldRecords.userName != null and goldRecords.userName != ''">
+                and tu.user_name like concat('%',#{goldRecords.userName},'%')
+            </if>
+            <if test="goldRecords.startTime != null and goldRecords.startTime != '' and goldRecords.endTime != null and goldRecords.endTime != ''">
+                and date_format(gr.create_time,'%Y-%m-%d') BETWEEN #{goldRecords.startTime} and #{goldRecords.endTime}
+            </if>
+        </where>
+        order by gr.create_time desc
+    </select>
+</mapper>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.recovery.dao.GoodsRecoveryDao">
+
+    <resultMap id="BaseResultMap" type="com.sqx.modules.recovery.entity.GoodsRecovery">
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="name" column="name" jdbcType="VARCHAR"/>
+            <result property="brandId" column="brand_id" jdbcType="INTEGER"/>
+            <result property="createBy" column="create_by" jdbcType="INTEGER"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="deleteFlag" column="delete_flag" jdbcType="INTEGER"/>
+            <result property="updateBy" column="update_by" jdbcType="INTEGER"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,brand_id,
+        specifications_name,price,create_by,
+        create_time,delete_flag,update_by,
+        update_time
+    </sql>
+    <select id="selectListByBrandId" resultType="com.sqx.modules.recovery.entity.GoodsRecovery">
+        select gr.*,g.*,lt.brand_name as brandName
+            from goods_recovery gr
+            left join brand lt on lt.id = gr.brand_id
+            left join goods g on g.good_id = gr.good_id
+            left join label_type lt1 on lt1.label_id = lt.label_id
+        where gr.delete_flag = 0 and lt1.is_recovery = 0 and lt1.is_type = 1
+          <if test="name != null and name != ''">
+              and gr.name like concat('%',#{name},'%')
+          </if>
+          <if test="brandId != null and brandId != ''">
+              and gr.brand_id = #{brandId}
+          </if>
+    </select>
+    <select id="getGoodsRecoveryList" resultType="com.sqx.modules.recovery.entity.GoodsRecovery">
+        select gr.*,g.*,lt.brand_name as brandName
+        from goods_recovery gr
+        left join brand lt on lt.id = gr.brand_id
+        left join goods g on g.good_id = gr.good_id
+        left join label_type lt1 on lt1.label_id = lt.label_id
+        where gr.delete_flag = 0
+        <if test="params.name != null and params.name != ''">
+            and (gr.normalized_name like concat('%',#{params.name},'%') or gr.name like concat('%',#{params.name},'%'))
+        </if>
+        <if test="params.brandId != null and params.brandId != ''">
+            and gr.brand_id = #{params.brandId}
+        </if>
+        order by gr.search_count desc
+    </select>
+    <select id="getGoodsRecoveryListByBrandId" resultType="com.sqx.modules.recovery.entity.GoodsRecovery">
+        select gr.*,g.*,lt.brand_name as brandName
+        from goods_recovery gr
+        left join brand lt on lt.id = gr.brand_id
+        left join goods g on g.good_id = gr.good_id
+        left join label_type lt1 on lt1.label_id = lt.label_id
+        where gr.delete_flag = 0 and lt1.is_recovery = 1 and lt1.is_type = 0
+        <if test="params.name != null and params.name != ''">
+            and (gr.normalized_name like concat('%',#{params.name},'%') or gr.name like concat('%',#{params.name},'%'))
+        </if>
+        <if test="params.brandId != null and params.brandId != ''">
+            and gr.brand_id = #{params.brandId}
+        </if>
+        order by gr.search_count desc
+    </select>
+    <select id="selectRecoveryByBrandId" resultType="com.sqx.modules.recovery.entity.GoodsRecovery">
+        select gr.*,g.*,lt.brand_name as brandName
+        from goods_recovery gr
+        left join brand lt on lt.id = gr.brand_id
+        left join goods g on g.good_id = gr.good_id
+        left join label_type lt1 on lt1.label_id = lt.label_id
+        where gr.delete_flag = 0 and lt1.is_recovery = 0 and lt1.is_type = 1
+        <if test="brandId != null and brandId != ''">
+            and gr.brand_id = #{brandId}
+        </if>
+        order by gr.search_count desc
+    </select>
+</mapper>

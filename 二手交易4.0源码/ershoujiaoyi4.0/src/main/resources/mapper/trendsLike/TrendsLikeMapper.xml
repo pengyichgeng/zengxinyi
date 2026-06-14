@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.trendsLike.dao.TrendsLikeDao">
+    <select id="getLikeMyList" resultType="com.sqx.modules.trendsLike.entity.TrendsLike">
+        SELECT l.*,
+               u.user_name,
+               u.`avatar`,
+               t.trends_content
+        FROM `trends_like` l,
+             trends t,
+             tb_user u
+        WHERE t.user_id = #{userId}
+          AND t.trends_id = l.trends_id
+          AND l.`user_id` = u.`user_id`
+        ORDER BY l.create_time DESC
+    </select>
+
+</mapper>
