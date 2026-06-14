@@ -780,8 +780,9 @@
 				this.getGoodsListById(val.labelId)
 				console.log(val, "ssssssssss")
 				console.log(index, "indexindex")
-			},
-		onPullDownRefresh() {
+		},
+	},
+	onPullDownRefresh() {
 			this.page = 1
 			this.getGoodsListById()
 		},
