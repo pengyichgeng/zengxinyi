@@ -810,7 +810,7 @@
 	}
 
 	.activeStyle {
-		color: #675912;
+		color: #27AE60;
 		padding: 30rpx 0;
 		font-size: 32rpx;
 	}

@@ -334,7 +334,7 @@
 					loop: true,
 					longPressActions: {
 						itemList: ['收藏'],
-						itemColor: "#007AFF"
+						itemColor: "#27AE60"
 					}
 				})
 			},
